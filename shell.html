@@ -61,8 +61,10 @@
     <script src="scripts/tabTitle.js" defer></script>
     <script src="scripts/title.js" defer></script>
     <script src="scripts/links.js" defer></script>
-    <script src="scripts/overlay.js" defer></script>
+    <script src="scripts/popup.js" defer></script>
+    <script src="scripts/panels.js" defer></script>
     <script src="scripts/terminal.js" defer></script>
+    <script src="scripts/card.js" defer></script>
     <script src="scripts/theme.js" defer></script>
     <script src="scripts/mailHint.js" defer></script>
 </head>
@@ -104,8 +106,8 @@
             <div class="cell nav-prompt">dias@contact:~$ shell<span class="caret"></span></div>
             <nav class="cell nav-tabs" aria-label="Sections">
                 <a class="pill" href="index.html">contact?</a>
-                <a class="pill" href="#links">links?</a>
-                <a class="pill nav-menu" href="#links">menu</a>
+                <a class="pill" href="#links" data-popup="links">links?</a>
+                <a class="pill nav-menu" href="#links" data-popup="links">menu</a>
                 <span class="theme-divider" aria-hidden="true"></span>
                 <button class="pill theme-toggle" type="button" data-title-light="Light mode" data-title-dark="Dark mode" data-warn-head="Switch to light mode?" data-warn-body="This site is made for dark mode. Light mode is here for people who prefer it or need it for accessibility; for most people it is harder on the eyes." data-warn-yes="Switch to light" data-warn-no="Stay dark">
                     <svg class="theme-icon theme-icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/> <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
@@ -137,7 +139,7 @@
     </main>
 
     <div class="veil" id="veil" inert>
-        <section class="panel" id="panel-links" role="dialog" aria-modal="true" aria-label="Links" hidden>
+        <section class="panel" id="panel-links" data-hash role="dialog" aria-modal="true" aria-label="Links" hidden>
             <div class="panel-head">
                 <span>dias@contact:~$ ls</span>
                 <button class="pill" type="button" data-close>close &#10005;</button>

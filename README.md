@@ -157,14 +157,16 @@ The main colours:
     ├── tabTitle.js       # typing and deleting text in the browser tab
     ├── title.js          # spreads the big title letters
     ├── marquee.js        # endless scrolling text
-    ├── overlay.js        # who? / links? panels
+    ├── popup.js          # opens and closes the panels (the same file on all three sites)
+    ├── panels.js         # fills the who? and links? panels
     ├── cardSpotlight.js  # spotlight on the profile card
     ├── pictureSymbols.js # the possessed portrait
-    ├── links.js          # every link, for the shell and the links panel
+    ├── links.js          # every link, and the helpers that show them, for the shell and the links panel
     ├── terminal.js       # the terminal on shell.html
     ├── theme.js          # the light / dark toggle and its warning
+    ├── card.js           # the small cards: the light mode question and "nothing opened?" (shared)
+    ├── copy.js           # copy buttons, <button data-copy="..."> (shared)
     ├── mailHint.js       # offers mail.html when a mail link opens nothing
-    ├── mailPage.js       # the copy button on mail.html
     └── notFound.js       # shows the missing address on 404.html
 ```
 

@@ -10,64 +10,38 @@ function scrollLogToBottom() {
 }
 
 function printLine(text, className) {
-    const line = document.createElement("div");
-    line.textContent = text;
-    if (className) line.className = className;
-    terminalLog.append(line);
+    printRow(textElement("div", text, className || ""));
+}
+
+// adds a row of cells to the log
+function printRow(row, ...cells) {
+    row.append(...cells);
+    terminalLog.append(row);
     scrollLogToBottom();
-}
-
-function isMailLink(url) {
-    return url.startsWith("mailto:");
-}
-
-function createCell(text, className) {
-    const cell = document.createElement("span");
-    cell.className = className;
-    cell.textContent = text;
-    return cell;
 }
 
 function printError(message, tip) {
-    const row = document.createElement("div");
-    row.className = "terminal-row terminal-error";
-    row.append(createCell("error", "terminal-badge"), createCell(message, "terminal-message"));
-    if (tip) row.append(createCell(tip, "terminal-tip"));
-    terminalLog.append(row);
-    scrollLogToBottom();
+    printRow(textElement("div", "", "terminal-row terminal-error"),
+        textElement("span", "error", "terminal-badge"), textElement("span", message, "terminal-message"),
+        ...(tip ? [textElement("span", tip, "terminal-tip")] : []));
 }
 
 function printHelpRow(command) {
-    const row = document.createElement("div");
-    row.className = "terminal-row terminal-help";
-    row.append(createCell(command.usage, "terminal-usage"), createCell(command.about, "terminal-about"));
-    terminalLog.append(row);
-    scrollLogToBottom();
+    printRow(textElement("div", "", "terminal-row terminal-help"),
+        textElement("span", command.usage, "terminal-usage"), textElement("span", command.about, "terminal-about"));
 }
 
 function printLinkRow(number, link) {
-    const row = document.createElement("a");
-    row.className = "terminal-row terminal-link";
-    row.href = link.url;
-    if (!isMailLink(link.url)) {
-        row.target = "_blank";
-        row.rel = "noopener";
-    }
-
-    row.append(
-        createCell(number, "terminal-number"),
-        createCell(link.name, "terminal-name"),
-        createCell(link.display, "terminal-address")
-    );
-    terminalLog.append(row);
-    scrollLogToBottom();
+    printRow(linkElement(link, "terminal-row terminal-link"),
+        textElement("span", number, "terminal-number"), textElement("span", link.name, "terminal-name"),
+        textElement("span", link.display, "terminal-address"));
 }
 
 function openLink(url) {
     if (isMailLink(url)) {
         window.location.href = url;
         // nothing opened (no mail app)? mailHint.js offers mail.html
-        if (window.watchMailOpen) window.watchMailOpen();
+        watchMailOpen();
     }
     else window.open(url, "_blank", "noopener");
 }
