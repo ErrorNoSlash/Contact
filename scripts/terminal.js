@@ -64,7 +64,11 @@ function printLinkRow(number, link) {
 }
 
 function openLink(url) {
-    if (isMailLink(url)) window.location.href = url;
+    if (isMailLink(url)) {
+        window.location.href = url;
+        // nothing opened (no mail app)? mailHint.js offers mail.html
+        if (window.watchMailOpen) window.watchMailOpen();
+    }
     else window.open(url, "_blank", "noopener");
 }
 
