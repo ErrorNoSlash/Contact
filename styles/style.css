@@ -696,6 +696,8 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     .panel-body img {
         display: block;
         width: 100%;
+        /* the height comes from the shape below, not from the picture's own size in the html */
+        height: auto;
         aspect-ratio: 16 / 10;
         object-fit: cover;
         filter: grayscale(1) contrast(1.35);
