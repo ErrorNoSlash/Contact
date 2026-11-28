@@ -13,3 +13,13 @@ try {
 try {
     if (localStorage.getItem("preloaderSeen")) document.documentElement.classList.add("is-returning");
 } catch (error) { }
+
+// dark unless light was picked before (theme.js saves it); the toggle only shows when this ran
+document.documentElement.classList.add("can-theme");
+try {
+    if (localStorage.getItem("theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        const bar = document.querySelector('meta[name="theme-color"]');
+        if (bar) bar.content = "#e4e4e4";
+    }
+} catch (error) { }

@@ -12,8 +12,8 @@
     <meta name="description" content="Terminal for Dias Stas' contact page. Type help.">
 
     <link rel="canonical" href="https://contact.errornoslash.be/shell.html">
-    <meta name="theme-color" content="#e4e4e4" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#040507" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#040507">
 
     <!-- Open Graph / Twitter (link preview) -->
     <meta property="og:type" content="website">
@@ -64,6 +64,7 @@
     <script src="./scripts/links.js" defer></script>
     <script src="./scripts/overlay.js" defer></script>
     <script src="./scripts/terminal.js" defer></script>
+    <script src="./scripts/theme.js" defer></script>
 </head>
 
 <body>
@@ -105,6 +106,7 @@
                 <a class="pill" href="index.html">contact?</a>
                 <a class="pill" href="#links">links?</a>
                 <a class="pill nav-menu" href="#links">menu</a>
+                <button class="pill theme-toggle" type="button" data-to-light="light?" data-to-dark="dark?" data-title-light="Light mode" data-title-dark="Dark mode"></button>
             </nav>
         </div>
 
