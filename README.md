@@ -27,14 +27,14 @@
 
 ## Links
 
-| #  | link     | goes to                                                     |
-| -- | -------- | ----------------------------------------------------------- |
-| 01 | website  | [hello.errornoslash.be](https://hello.errornoslash.be/)      |
-| 02 | blog     | [blog.errornoslash.be](https://blog.errornoslash.be/)        |
-| 03 | github   | [@ErrorNoSlash](https://github.com/ErrorNoSlash)             |
-| 04 | gitlab   | [@ErrorN0Slash](https://gitlab.com/ErrorN0Slash/)            |
-| 05 | mastodon | [@slashy@mastodon.social](https://mastodon.social/@slashy)  |
-| 06 | mail     | [dias.stas@pm.me](mailto:dias.stas@pm.me)                   |
+| #  | link     | goes to                                                    |
+| -- | -------- | ---------------------------------------------------------- |
+| 01 | website  | [hello.errornoslash.be](https://hello.errornoslash.be/)    |
+| 02 | blog     | [blog.errornoslash.be](https://blog.errornoslash.be/)      |
+| 03 | github   | [@ErrorNoSlash](https://github.com/ErrorNoSlash)           |
+| 04 | gitlab   | [@ErrorN0Slash](https://gitlab.com/ErrorN0Slash/)          |
+| 05 | mastodon | [@slashy@mastodon.social](https://mastodon.social/@slashy) |
+| 06 | mail     | [dias.stas@pm.me](mailto:dias.stas@pm.me)                  |
 
 ## Features
 
@@ -105,8 +105,9 @@ Served with GitHub Pages on a subdomain:
 | to change           | edit                                                                                               |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | the links           | `scripts/links.js` **and** the links in `index.html`, `shell.html`, `noscript.html` and `404.html` |
+| the mail address    | the links above, and `mail.html`                                                                   |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                         |
-| the profile picture | replace `images/pfp.jpg`                                                                           |
+| the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide)  |
 | the link preview    | the Open Graph tags in the `<head>` of both pages, and `images/og-image.png` (1200×630)            |
 | the colours         | the CSS variables at the top of `styles/style.css`                                                 |
 
@@ -131,21 +132,24 @@ The main colours:
 ├── shell.html          # the terminal, on its own page
 ├── noscript.html       # shown when JavaScript is turned off
 ├── 404.html            # shown by GitHub Pages for a missing address
+├── mail.html           # for visitors without a mail app: the address and a few open-source mail apps
 ├── CNAME               # custom domain for GitHub Pages
 ├── favicon.ico         # tab icon (16, 32, 48)
 ├── assets/
 │   └── banner.svg      # banner at the top of this README
+├── fonts/              # Outfit and Space Mono, served from this site (SIL OFL, licences next to them)
 ├── images/
-│   ├── pfp.jpg         # profile picture
+│   ├── pfp-*.webp      # profile picture, 480 and 1020 px wide (the browser picks)
 │   ├── favicon.svg     # tab icon (dot-matrix DS)
 │   ├── apple-touch-icon.png
 │   └── og-image.png    # link preview image (1200×630)
 ├── styles/
 │   ├── normalize.css
-│   ├── noscript.css    # the JavaScript-off page
-│   ├── 404.css         # the 404 page
-│   └── style.css       # colours, layout, transitions
+│   ├── window.css      # the single window of noscript.html, 404.html and mail.html (same as the portfolio)
+│   ├── mail.css        # the mail apps on mail.html
+│   └── style.css       # fonts, colours, layout, transitions
 └── scripts/
+    ├── firstPaint.js     # runs first: https, preloader or curtain, saved theme
     ├── preloader.js      # preloader with progress bar
     ├── pageTransition.js # curtain wipe between index.html and shell.html
     ├── cursor.js         # custom cursor
@@ -158,6 +162,9 @@ The main colours:
     ├── pictureSymbols.js # the possessed portrait
     ├── links.js          # every link, for the shell and the links panel
     ├── terminal.js       # the terminal on shell.html
+    ├── theme.js          # the light / dark toggle and its warning
+    ├── mailHint.js       # offers mail.html when a mail link opens nothing
+    ├── mailPage.js       # the copy button on mail.html
     └── notFound.js       # shows the missing address on 404.html
 ```
 
@@ -165,7 +172,7 @@ The main colours:
 
 ## Credits
 
-Icons are from [Phosphor Icons](https://phosphoricons.com).
+Icons are from [Phosphor Icons](https://phosphoricons.com). Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
 
 ---
 

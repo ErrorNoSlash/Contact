@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <!-- security: only load scripts, styles, fonts and pictures from this site and the few places named here,
          always over https; links to other sites only tell them which site you came from -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dias Stas - JavaScript is off</title>
@@ -21,16 +21,15 @@
 
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/noscript.css">
+    <link rel="stylesheet" href="styles/window.css">
 
-    <!--Google Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
+    <!-- fonts: served from this site, the stylesheet says which is which -->
+    <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-900.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- footer year: updates itself when JavaScript runs, otherwise the year written in the footer shows -->
-    <script src="./scripts/getYear.js" defer></script>
+    <script src="scripts/getYear.js" defer></script>
 </head>
 
 <body>
@@ -46,17 +45,17 @@
         </div>
     </div>
 
-    <main class="noscript-page">
+    <main class="window-page">
 
-        <section class="noscript-window" aria-labelledby="noscript-title">
+        <section class="window-window" aria-labelledby="window-title">
 
-            <header class="noscript-head">
-                <span class="noscript-prompt">dias@contact:~$ js --status<span class="caret"></span></span>
-                <span class="noscript-badge">off</span>
+            <header class="window-head">
+                <span class="window-prompt">dias@contact:~$ js --status<span class="caret"></span></span>
+                <span class="window-badge">off</span>
             </header>
 
-            <div class="noscript-body">
-                <svg class="noscript-logo" viewBox="0 0 77 42" aria-hidden="true">
+            <div class="window-body">
+                <svg class="window-logo" viewBox="0 0 77 42" aria-hidden="true">
                     <circle cx="3.5" cy="3.5" r="3.2"/>
                     <circle cx="10.5" cy="3.5" r="3.2"/>
                     <circle cx="17.5" cy="3.5" r="3.2"/>
@@ -100,36 +99,36 @@
                     <circle cx="66.5" cy="38.5" r="3.2"/>
                 </svg>
 
-                <h1 class="noscript-title" id="noscript-title">JavaScript is <span class="noscript-off">off</span></h1>
+                <h1 class="window-title" id="window-title">JavaScript is <span class="window-off">off</span></h1>
 
-                <div class="noscript-toggle">
-                    <span class="noscript-switch" aria-hidden="true"><span class="noscript-knob"></span></span>
-                    <span class="noscript-hint">[ turn it on, then reload ]</span>
+                <div class="window-toggle">
+                    <span class="window-switch" aria-hidden="true"><span class="window-knob"></span></span>
+                    <span class="window-hint">[ turn it on, then reload ]</span>
                 </div>
 
-                <div class="noscript-log">
+                <div class="window-log">
                     <p>$ js --status</p>
-                    <p class="noscript-error">error: javascript is disabled in this browser</p>
+                    <p class="window-error">error: javascript is disabled in this browser</p>
                     <p>the preloader, page transitions, panels and terminal need it. the links below still work.</p>
                 </div>
 
-                <a class="noscript-reload" href="index.html">reload the site</a>
+                <a class="window-reload" href="index.html">reload the site</a>
 
-                <p class="noscript-or">or go straight to</p>
-                <nav class="noscript-links" aria-label="Links">
-                    <a class="noscript-chip" href="https://hello.errornoslash.be/" target="_blank" rel="noopener">Website</a>
-                    <a class="noscript-chip" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">Blog</a>
-                    <a class="noscript-chip" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">GitHub</a>
-                    <a class="noscript-chip" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">GitLab</a>
-                    <a class="noscript-chip" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">Mastodon</a>
-                    <a class="noscript-chip" href="mailto:dias.stas@pm.me">Mail</a>
-                    <a class="noscript-chip" href="mail.html">No mail app?</a>
+                <p class="window-or">or go straight to</p>
+                <nav class="window-links" aria-label="Links">
+                    <a class="window-chip" href="https://hello.errornoslash.be/" target="_blank" rel="noopener">Website</a>
+                    <a class="window-chip" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">Blog</a>
+                    <a class="window-chip" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">GitHub</a>
+                    <a class="window-chip" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">GitLab</a>
+                    <a class="window-chip" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">Mastodon</a>
+                    <a class="window-chip" href="mailto:dias.stas@pm.me">Mail</a>
+                    <a class="window-chip" href="mail.html">No mail app?</a>
                 </nav>
             </div>
 
         </section>
 
-        <p class="noscript-footer">&copy;<span id="year">2026</span> - Dias Stas</p>
+        <p class="window-footer">&copy;<span id="year">2026</span> - Dias Stas</p>
 
     </main>
 

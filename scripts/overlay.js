@@ -56,7 +56,7 @@ function showPanel(panelName) {
     veil.classList.toggle("is-open", isPanelName);
     // the page behind holds still while the panel is open, so no work is spent on what nobody can see
     document.body.classList.toggle("overlay-open", isPanelName);
-    veil.setAttribute("aria-hidden", String(!isPanelName));
+    veil.inert = !isPanelName;
     sheet.toggleAttribute("inert", isPanelName);
     navTabs.forEach(function (tab) {
         tab.classList.toggle("is-active", tab.hash === `#${panelName}`);

@@ -17,11 +17,13 @@ let isDeleting = false;
 let blinksLeft = 0;
 let isCursorVisible = true;
 
+// writes the prompt, the typed part of the command and the cursor in the tab
 function showTabTitle() {
     const typedText = tabCommands[commandIndex].slice(0, typedLength);
     document.title = tabName + tabPrompt + typedText + (isCursorVisible ? tabCursor : "");
 }
 
+// one step: blink, type a letter, delete a letter or go to the next command
 function tick() {
     const command = tabCommands[commandIndex];
     let delay = blinkDelay;
@@ -52,5 +54,5 @@ function tick() {
     setTimeout(tick, delay);
 }
 
-/* start typing in the tab title */
-tick();
+/* start typing in the tab title (not inside the small live preview: that page has no tab of its own) */
+if (window.self === window.top) tick();

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <!-- security: only load scripts, styles, fonts and pictures from this site and the few places named here,
          always over https; links to other sites only tell them which site you came from -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dias Stas - 404</title>
@@ -15,6 +15,9 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#040507">
 
+    <!-- runs first: sends a plain http visit to https (firstPaint.js) -->
+    <script src="/scripts/firstPaint.js"></script>
+
     <!-- GitHub Pages shows this page for any missing address, even a deep one like /a/b/c, so every file starts from the root -->
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -22,21 +25,17 @@
 
     <link rel="stylesheet" href="/styles/normalize.css">
     <link rel="stylesheet" href="/styles/style.css">
-    <link rel="stylesheet" href="/styles/404.css">
+    <link rel="stylesheet" href="/styles/window.css">
 
-    <!--Google Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap"
-        rel="stylesheet">
+    <!-- fonts: served from this site, the stylesheet says which is which -->
+    <link rel="preload" href="/fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/outfit-900.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- runs first: sends a plain http visit to https (firstPaint.js) -->
-    <script src="/scripts/firstPaint.js"></script>
+    <!-- visitor counts (umami, no cookies), only on the real site, not when testing locally -->
+    <script defer src="https://stats.errornoslash.be/script.js" data-website-id="2a770b0d-958e-4eea-83b5-ead88451ac96" data-domains="contact.errornoslash.be"></script>
 
-    <!--Umami analytics-->
-    <script defer src="https://stats.errornoslash.be/script.js" data-website-id="2a770b0d-958e-4eea-83b5-ead88451ac96"></script>
-
-    <!-- JS scripts -->
+    <!-- scripts -->
     <script src="/scripts/cursor.js" defer></script>
     <script src="/scripts/getYear.js" defer></script>
     <script src="/scripts/notFound.js" defer></script>
@@ -59,17 +58,17 @@
         </div>
     </div>
 
-    <main class="notfound-page">
+    <main class="window-page not-found-page">
 
-        <section class="notfound-window" aria-labelledby="notfound-title">
+        <section class="window-window" aria-labelledby="window-title">
 
-            <header class="notfound-head">
-                <span class="notfound-prompt">dias@contact:~$ cd <span class="notfound-path" id="missing-path">this-page</span><span class="caret"></span></span>
-                <span class="notfound-badge">404</span>
+            <header class="window-head">
+                <span class="window-prompt">dias@contact:~$ cd <span class="window-path" id="missing-path">this-page</span><span class="caret"></span></span>
+                <span class="window-badge">404</span>
             </header>
 
-            <div class="notfound-body">
-                <svg class="notfound-logo" viewBox="0 0 77 42" aria-hidden="true">
+            <div class="window-body">
+                <svg class="window-logo" viewBox="0 0 77 42" aria-hidden="true">
                     <circle cx="3.5" cy="3.5" r="3.2"/>
                     <circle cx="10.5" cy="3.5" r="3.2"/>
                     <circle cx="17.5" cy="3.5" r="3.2"/>
@@ -113,32 +112,32 @@
                     <circle cx="66.5" cy="38.5" r="3.2"/>
                 </svg>
 
-                <h1 class="notfound-title" id="notfound-title">404 <span class="notfound-pill">not found</span></h1>
+                <h1 class="window-title" id="window-title">404 <span class="window-off">not found</span></h1>
 
-                <div class="notfound-log">
+                <div class="window-log">
                     <p>$ cd <span id="missing-path-log">this-page</span></p>
-                    <p class="notfound-error">error: no such file or directory</p>
+                    <p class="window-error">error: no such file or directory</p>
                     <p>this page does not exist. maybe a typo in the address, or it moved.</p>
                 </div>
 
-                <a class="notfound-home" href="/">cd ~ (back to contact)</a>
+                <a class="window-reload" href="/">cd ~ (back to contact)</a>
 
-                <p class="notfound-or">or go straight to</p>
-                <nav class="notfound-links" aria-label="Links">
-                    <a class="notfound-chip" href="https://hello.errornoslash.be/" target="_blank" rel="noopener">Website</a>
-                    <a class="notfound-chip" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">Blog</a>
-                    <a class="notfound-chip" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">GitHub</a>
-                    <a class="notfound-chip" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">GitLab</a>
-                    <a class="notfound-chip" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">Mastodon</a>
-                    <a class="notfound-chip" href="mailto:dias.stas@pm.me">Mail</a>
-                    <a class="notfound-chip" href="mail.html">No mail app?</a>
-                    <a class="notfound-chip" href="/shell.html">Shell</a>
+                <p class="window-or">or go straight to</p>
+                <nav class="window-links" aria-label="Links">
+                    <a class="window-chip" href="https://hello.errornoslash.be/" target="_blank" rel="noopener">Website</a>
+                    <a class="window-chip" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">Blog</a>
+                    <a class="window-chip" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">GitHub</a>
+                    <a class="window-chip" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">GitLab</a>
+                    <a class="window-chip" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">Mastodon</a>
+                    <a class="window-chip" href="mailto:dias.stas@pm.me">Mail</a>
+                    <a class="window-chip" href="mail.html">No mail app?</a>
+                    <a class="window-chip" href="/shell.html">Shell</a>
                 </nav>
             </div>
 
         </section>
 
-        <p class="notfound-footer">&copy;<span id="year">2026</span> - Dias Stas</p>
+        <p class="window-footer">&copy;<span id="year">2026</span> - Dias Stas</p>
 
     </main>
 

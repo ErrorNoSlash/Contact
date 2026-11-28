@@ -2,7 +2,6 @@
 const preloader = document.querySelector("#preloader");
 const preloaderFill = document.querySelector("#preloader-fill");
 const preloaderCount = document.querySelector("#preloader-count");
-const htmlClasses = document.documentElement.classList;
 const preloaderSeenKey = "preloaderSeen";
 
 const minimumTime = 900;
@@ -12,22 +11,33 @@ const startTime = performance.now();
 
 let isPageLoaded = document.readyState === "complete";
 
+/* the page has loaded: the bar may go to 100% */
 window.addEventListener("load", function () {
     isPageLoaded = true;
 });
 
-function hidePreloader() {
-    // remember that this browser has seen it, so the next visit skips straight to the page
+// the preloader plays once per browser: the tab remembers it for this visit (window.name also works when the site
+// is opened from files), and localStorage remembers it for the next visits
+function rememberPreloader() {
+    window.name = preloaderSeenKey;
+    try {
+        sessionStorage.setItem(preloaderSeenKey, "true");
+    } catch (error) { }
     try {
         localStorage.setItem(preloaderSeenKey, "true");
     } catch (error) { }
+}
 
+// fades the preloader out and removes it
+function hidePreloader() {
+    rememberPreloader();
     preloader.classList.add("is-done");
     setTimeout(function () {
         preloader.remove();
     }, fadeTime);
 }
 
+// moves the bar and the counter, every frame, until 100%
 function updateProgress() {
     const elapsed = performance.now() - startTime;
     const timeProgress = Math.min(elapsed / minimumTime, 1);
@@ -44,8 +54,11 @@ function updateProgress() {
     else hidePreloader();
 }
 
-/* skip the preloader when arriving from the other page or on a return visit, otherwise start counting */
-if (htmlClasses.contains("is-arriving") || htmlClasses.contains("is-returning")) {
+/* skip the preloader when it already played in this browser or when arriving from another page, otherwise start counting */
+const hasSeenPreloader = document.documentElement.classList.contains("has-loaded");
+
+if (hasSeenPreloader || document.documentElement.classList.contains("is-arriving")) {
+    rememberPreloader();
     preloader.remove();
 } else {
     requestAnimationFrame(updateProgress);
