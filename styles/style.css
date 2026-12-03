@@ -638,6 +638,18 @@ a {
     }
 }
 
+/* the arrow in a button or link card (GO ↗): when its link or button is pointed at, it turns to
+   point straight to the right and moves a little that way, a clear "go" */
+.go-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* pointing at the link or button it sits in (or reaching it with the keyboard) */
+:is(a, button):is(:hover, :focus-visible) .go-arrow {
+    transform: translateX(0.15em) rotate(45deg);
+}
+
 /* overlay: dimmed veil + panel (who? / links?) */
 .veil {
     position: fixed;
@@ -1532,6 +1544,11 @@ body.cursor-on-link {
     .theme-icon,
     .prompt-card {
         transition: none;
+    }
+
+    /* the arrows in the buttons stay where they are */
+    :is(a, button):is(:hover, :focus-visible) .go-arrow {
+        transform: none;
     }
 }
 
