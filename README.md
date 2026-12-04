@@ -109,7 +109,7 @@ Served with GitHub Pages on a subdomain:
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                         |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide)  |
 | the link preview    | the Open Graph tags in the `<head>` of both pages, and `images/og-image.png` (1200×630)            |
-| the colours         | the CSS variables at the top of `styles/style.css`                                                 |
+| colours and lines   | the CSS variables at the top of `styles/style.css`                                                 |
 
 The main colours:
 

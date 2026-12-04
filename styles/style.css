@@ -51,8 +51,6 @@
 /* COLORS */
 :root {
     --black: #040507;
-    --grey: #AEB5B8;
-    --border: #525252;
 
     /* dark theme (default) */
     --background: var(--black);
@@ -66,6 +64,12 @@
     color-scheme: dark;
 
     --line-width: 0.0625rem;
+    /* the thin line between rows and around cells */
+    --line: var(--line-width) solid var(--line-color);
+    /* the round ends of pills and buttons */
+    --pill-radius: 3.125rem;
+    /* motion: quick at the start, a soft landing */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --font-display: "Outfit", "Arial Black", Arial, sans-serif;
     --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -143,14 +147,14 @@ a {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
 }
 
 /* one bordered row of the sheet */
 .row {
     flex: none;
     display: grid;
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     &:last-child {
         border-bottom: none;
@@ -159,7 +163,7 @@ a {
 
 /* rows made of columns get a line between them */
 :is(.nav, .lead, .content)>*+* {
-    border-left: var(--line-width) solid var(--line-color);
+    border-left: var(--line);
 }
 
 /* one box inside a row */
@@ -222,7 +226,7 @@ a {
 /* rounded button used in the nav and the panels */
 .pill {
     border: var(--line-width) solid var(--foreground);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -408,7 +412,7 @@ a {
         flex: 1 1 0;
         min-height: 0;
         overflow: hidden;
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     & img {
@@ -593,7 +597,7 @@ a {
     align-items: center;
     gap: clamp(0.625rem, 2vw, 1.5rem);
     padding: 0.375rem clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     &:last-child {
         border-bottom: none;
@@ -623,7 +627,7 @@ a {
     .link-go {
         justify-self: end;
         padding: 0.25rem 1.5rem;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
         color: var(--background);
         font: 900 1.25rem var(--font-display);
@@ -642,7 +646,7 @@ a {
    point straight to the right and moves a little that way, a clear "go" */
 .go-arrow {
     display: inline-block;
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.3s var(--ease-out);
 }
 
 /* pointing at the link or button it sits in (or reaching it with the keyboard) */
@@ -688,7 +692,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     background: var(--background);
     border: var(--line-width) solid var(--foreground);
     border-radius: 1.625rem;
-    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: rise 0.45s var(--ease-out);
 
     &[hidden] {
         display: none;
@@ -700,7 +704,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         align-items: center;
         gap: 0.75rem;
         padding: 0.625rem 0.75rem 0.625rem 1.125rem;
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
         font-weight: 700;
         white-space: nowrap;
     }
@@ -713,16 +717,16 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         aspect-ratio: 16 / 10;
         object-fit: cover;
         filter: grayscale(1) contrast(1.35);
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     .panel-body .profile-info {
         padding: 0.875rem;
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     .panel-body+.link-row {
-        border-top: var(--line-width) solid var(--line-color);
+        border-top: var(--line);
     }
 
     & > .link-row {
@@ -758,7 +762,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     height: 4.25rem;
 
     & + & {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 
     & svg {
@@ -811,7 +815,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
         .terminal-badge {
             padding: 0.0625rem 0.625rem 0.125rem;
-            border-radius: 3.125rem;
+            border-radius: var(--pill-radius);
             background: var(--foreground);
             color: var(--background);
             font-size: 0.6875rem;
@@ -845,7 +849,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
             display: grid;
             gap: 0.125rem 1rem;
             padding: 0.5rem 0;
-            border-bottom: var(--line-width) solid var(--line-color);
+            border-bottom: var(--line);
             white-space: normal;
         }
 
@@ -899,7 +903,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
             padding: 0.375rem 0.875rem;
             background: var(--surface);
             border: var(--line-width) solid var(--foreground);
-            border-radius: 3.125rem;
+            border-radius: var(--pill-radius);
             color: var(--foreground);
             font: inherit;
         }
@@ -914,7 +918,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         padding: 0.375rem 1rem;
         background: var(--foreground);
         color: var(--background);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         font-size: 0.8125rem;
         text-align: center;
     }
@@ -940,7 +944,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         display: grid;
         place-items: center;
         padding: 1rem;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
     }
 
     .preloader-box {
@@ -957,14 +961,14 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         height: 1.375rem;
         padding: 0.1875rem;
         border: var(--line-width) solid var(--foreground);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
     }
 
     .preloader-fill {
         display: block;
         width: 0;
         height: 100%;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
     }
 
@@ -1047,7 +1051,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         justify-content: center;
         gap: 2.5rem;
         padding: 1rem;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
     }
 
     .rotate-notice-icon {
@@ -1312,7 +1316,7 @@ body.cursor-on-link {
     }
 
     #panel-links>.link-row {
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     #panel-links .panel-icons {
@@ -1375,7 +1379,7 @@ body.cursor-on-link {
     }
 
     .content>*+* {
-        border-top: var(--line-width) solid var(--line-color);
+        border-top: var(--line);
     }
 
     .profile {
@@ -1387,7 +1391,7 @@ body.cursor-on-link {
             width: 38%;
             height: 100%;
             border-bottom: none;
-            border-right: var(--line-width) solid var(--line-color);
+            border-right: var(--line);
         }
 
         .profile-info {
@@ -1458,7 +1462,7 @@ body.cursor-on-link {
     position: absolute;
     width: 1.125rem;
     height: 1.125rem;
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
 }
 
 /* dark mode: the sun is out, the moon waits below the edge */
@@ -1493,7 +1497,7 @@ body.cursor-on-link {
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
     font: 400 0.8125rem / 1.5 var(--font-mono);
     opacity: 0;
-    transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
     pointer-events: none;
 }
 
