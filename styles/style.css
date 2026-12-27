@@ -170,7 +170,30 @@ body {
     padding: clamp(0.5rem, 2vw, 1.5rem);
     background: var(--background);
     color: var(--foreground);
-    font: 0.875rem/1.5 var(--font-mono);
+    font: max(12px, 0.875rem)/1.5 var(--font-mono);
+}
+
+/* no grey tap flash or double-tap wait, the buttons show their own press */
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* pressed: a small push in */
+:is(.pill, .icon-link, .footer-chip, .window-reload, .window-chip, .mail-copy, .mail-client):active {
+    scale: 0.97;
+}
+
+/* text selection and the typing caret in the site's colors */
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+/* the shell's input */
+input {
+    caret-color: var(--foreground);
 }
 
 /* links keep the text color and have no underline */
@@ -245,9 +268,11 @@ a {
         letter-spacing: -0.04em;
     }
 
-    & a.nav-logo:hover {
-        background: var(--foreground);
-        color: var(--background);
+    @media (hover: hover) and (pointer: fine) {
+        & a.nav-logo:hover {
+            background: var(--foreground);
+            color: var(--background);
+        }
     }
 
     .nav-prompt {
@@ -280,7 +305,7 @@ a {
     color: inherit;
     font: 700 0.875rem/1 var(--font-mono);
     cursor: pointer;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    transition: background-color 0.2s ease, color 0.2s ease, scale 0.16s var(--ease-out);
 
     /* hover only where there is a mouse, so a tap beside the button does not leave it filled on a phone */
     &.is-active,
@@ -332,7 +357,7 @@ a {
         justify-content: space-between;
         margin: 0;
         font: 900 min(calc(100cqw / 5.2), calc((100cqh - 3.7rem) / 1.44)) var(--font-display);
-        letter-spacing: -0.045em;
+        letter-spacing: -0.04em;
         white-space: nowrap;
     }
 
@@ -375,7 +400,7 @@ a {
 
         & p {
             margin: 0 0 0.75rem;
-            font: 600 clamp(1rem, min(2.6vw, 3vh), 2rem) / 1.2 var(--font-display);
+            font: 600 clamp(1rem, min(2.6vw, 3vh), 2rem) / 1.3 var(--font-display);
             letter-spacing: -0.01em;
         }
 
@@ -401,8 +426,14 @@ a {
         clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%);
         transition: opacity 0.3s;
 
-        &:hover {
-            opacity: 0.85;
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                opacity: 0.85;
+            }
+        }
+
+        &:active {
+            opacity: 0.75;
         }
 
         .arrow {
@@ -502,7 +533,7 @@ a {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
@@ -597,7 +628,7 @@ a {
     position: relative;
     overflow: hidden;
     z-index: 0;
-    transition: color 0.6s;
+    transition: color 0.25s ease, scale 0.16s var(--ease-out);
 
     &::after {
         content: "";
@@ -610,18 +641,33 @@ a {
         border-radius: 50%;
         background: var(--clr);
         transform: translate(-50%, -50%) scale(0);
-        transition: transform 0.6s;
+        transition: transform 0.3s var(--ease-out);
         z-index: -1;
     }
 }
 
-/* filled: on hover, with keyboard focus, and on the icon buttons while pressed (phones) */
-.link-row:is(:hover, :focus-visible),
-.icon-link:is(:hover, :focus-visible, :active) {
+/* filled: with keyboard focus and while pressed */
+:is(.link-row, .icon-link):is(:focus-visible, :active) {
     color: var(--background);
 
     &::after {
         transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* and on hover, only where there is a mouse */
+@media (hover: hover) and (pointer: fine) {
+    :is(.link-row, .icon-link):hover {
+        color: var(--background);
+
+        &::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+
+    .link-row:hover .link-go {
+        background: var(--background);
+        color: var(--foreground);
     }
 }
 
@@ -670,11 +716,10 @@ a {
         color: var(--background);
         font: 900 1.25rem var(--font-display);
         white-space: nowrap;
-        transition: background-color 0.6s, color 0.6s, border-color 0.6s, box-shadow 0.6s;
+        transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    &:hover .link-go,
-    &:focus-visible .link-go {
+    &:is(:focus-visible, :active) .link-go {
         background: var(--background);
         color: var(--foreground);
     }
@@ -698,8 +743,36 @@ a {
 }
 
 /* pointing at the link or button it sits in (or reaching it with the keyboard) */
-:is(a, button):is(:hover, :focus-visible) .go-arrow {
+:is(a, button):focus-visible .go-arrow {
     transform: translateX(0.15em) rotate(45deg);
+}
+
+/* the same on hover, only where there is a mouse */
+@media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .go-arrow {
+        transform: translateX(0.15em) rotate(45deg);
+    }
+}
+
+/* the close and down icons, drawn like the go arrow */
+.close-icon,
+.down-icon {
+    display: inline-block;
+    width: 1cap;
+    height: 1cap;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* close */
+.close-icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23000' stroke-width='2.9'%3E%3Cpath d='M3 3l10 10M13 3 3 13'/%3E%3C/svg%3E");
+    margin-left: 0.5em;
+}
+
+/* jump down */
+.down-icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M8 1v13M2.5 8.5 8 14l5.5-5.5'/%3E%3C/svg%3E");
 }
 
 /* overlay: dimmed veil + panel (who? / links?) */
@@ -717,13 +790,13 @@ a {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s, visibility 0s 0.35s;
+    transition: opacity 0.2s ease, visibility 0s 0.2s;
 
     &.is-open {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
-        transition: opacity 0.35s;
+        transition: opacity 0.25s ease;
     }
 }
 
@@ -740,7 +813,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     background: var(--background);
     border: var(--line-width) solid var(--foreground);
     border-radius: 1.625rem;
-    animation: rise 0.45s var(--ease-out);
+    animation: rise 0.3s var(--ease-out);
 
     &[hidden] {
         display: none;
@@ -830,7 +903,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
     .terminal-hint {
         margin: 0 0 0.5rem;
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 
@@ -866,7 +939,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
             border-radius: var(--pill-radius);
             background: var(--foreground);
             color: var(--background);
-            font-size: 0.6875rem;
+            font-size: max(11px, 0.6875rem);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -879,7 +952,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
         .terminal-tip {
             grid-column: 2;
-            font-size: 0.75rem;
+            font-size: max(11px, 0.75rem);
             opacity: 0.7;
         }
 
@@ -889,7 +962,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         }
 
         .terminal-note {
-            font-size: 0.75rem;
+            font-size: max(11px, 0.75rem);
             opacity: 0.7;
         }
 
@@ -1019,12 +1092,13 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     /* the year: small mono, faded */
     & small {
         font: 400 max(11px, 0.6875rem) var(--font-mono);
-        opacity: 0.55;
+        opacity: 0.65;
     }
 
     /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
        the text flips halfway through, like the other pills, so the word never fades away */
     .footer-chip {
+        position: relative;
         padding-inline: 0.65rem;
         border-radius: var(--pill-radius);
         background: var(--background);
@@ -1036,11 +1110,18 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         font: 700 max(11px, 0.75rem) / 1.21875rem var(--font-display);
         letter-spacing: 0.02em;
         text-decoration: none;
-        transition: background-color 0.3s, color 0s 0.15s;
+        transition: background-color 0.2s ease, color 0s 0.1s, scale 0.16s var(--ease-out);
 
         /* the narrowest phones: a little slimmer */
         @media (max-width: 19.375rem) {
             padding-inline: 0.5rem;
+        }
+
+        /* a taller tap target than it looks */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: -0.375rem -0.125rem;
         }
 
         /* reached with the keyboard */
@@ -1111,7 +1192,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         margin: 0.5rem 0 0;
         text-align: right;
         font: 900 clamp(3rem, 12vw, 6rem) / 1 var(--font-display);
-        letter-spacing: -0.045em;
+        letter-spacing: -0.04em;
     }
 }
 
@@ -1224,7 +1305,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     }
 
     .rotate-notice-hint {
-        font-size: 0.75rem;
+        font-size: max(12px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -1400,8 +1481,13 @@ body.cursor-on-link {
         min-height: 5.5rem;
     }
 
+    /* room for the shell title to stay readable */
+    .title.compact {
+        min-height: 7rem;
+    }
+
     .content {
-        flex-basis: 11rem;
+        flex-basis: 11.5rem;
     }
 
     .terminal {
@@ -1477,7 +1563,7 @@ body.cursor-on-link {
 
         .nav-prompt {
             padding: 0.75rem 0.625rem;
-            font-size: 0.8125rem;
+            font-size: max(11px, 0.8125rem);
         }
 
         .nav-tabs {
@@ -1636,7 +1722,7 @@ body.cursor-on-link {
     background: var(--surface, var(--background));
     color: var(--foreground);
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
-    font: 400 0.8125rem / 1.5 var(--font-mono);
+    font: 400 max(11px, 0.8125rem) / 1.5 var(--font-mono);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
     pointer-events: none;
@@ -1688,6 +1774,21 @@ body.cursor-on-link {
 @media (prefers-reduced-motion: reduce) {
     .theme-icon,
     .prompt-card {
+        transition: none;
+    }
+
+    /* nothing loops or slides */
+    .marquee span,
+    .caret {
+        animation: none;
+    }
+
+    .panel {
+        animation: none;
+    }
+
+    :is(.link-row, .icon-link)::after,
+    .profile-card {
         transition: none;
     }
 
