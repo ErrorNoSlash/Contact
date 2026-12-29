@@ -1,105 +1,861 @@
-/* FONTS: Outfit for the big words and Space Mono for everything else, both free (SIL OFL,
-   fonts/Outfit-OFL.txt and fonts/SpaceMono-OFL.txt). served from this site instead of Google Fonts:
-   no extra connections before the text can show, and visitors are not sent to Google */
+/* FONTS: Archivo for the big words and the text, Sometype Mono for commands and labels */
 @font-face {
-    font-family: "Outfit";
-    src: url("../fonts/outfit-400.woff2") format("woff2");
+    font-family: "Archivo";
+    src: url("../fonts/archivo.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sometype Mono";
+    src: url("../fonts/sometype-mono-400.woff2") format("woff2");
     font-weight: 400;
     font-display: swap;
 }
 
-/* the next weight */
 @font-face {
-    font-family: "Outfit";
-    src: url("../fonts/outfit-600.woff2") format("woff2");
-    font-weight: 600;
-    font-display: swap;
-}
-
-/* the next weight */
-@font-face {
-    font-family: "Outfit";
-    src: url("../fonts/outfit-800.woff2") format("woff2");
-    font-weight: 800;
-    font-display: swap;
-}
-
-/* the next weight */
-@font-face {
-    font-family: "Outfit";
-    src: url("../fonts/outfit-900.woff2") format("woff2");
-    font-weight: 900;
-    font-display: swap;
-}
-
-/* the next weight */
-@font-face {
-    font-family: "Space Mono";
-    src: url("../fonts/space-mono-400.woff2") format("woff2");
-    font-weight: 400;
-    font-display: swap;
-}
-
-/* the next weight */
-@font-face {
-    font-family: "Space Mono";
-    src: url("../fonts/space-mono-700.woff2") format("woff2");
+    font-family: "Sometype Mono";
+    src: url("../fonts/sometype-mono-700.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
 }
 
-/* COLORS */
+/* COLORS: dark by default, .invert is the second tone for every other section */
 :root {
-    /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
-       covers above it and the custom cursor above everything. small numbers (-1 to 10) inside one part
-       only order that part's own pieces */
-    --z-sticky: 1020;
-    --z-modal: 1055;
-    --z-toast: 1090;
-    --z-preloader: 1100;
-    --z-curtain: 1110;
-    --z-rotate: 1120;
-    --z-cursor: 2147483647;
-    --black: #040507;
-
-    /* dark theme (default) */
-    --background: var(--black);
+    --background: #040507;
     --foreground: #ececec;
     --surface: #1c1c1c;
     --card-background: #2a2a2a;
     --line-color: #8a8a8a;
-    --glow: rgb(255 255 255 / 0.13);
-    --curtain: var(--surface);
-    --curtain-text: var(--foreground);
-    color-scheme: dark;
-
-    --line-width: 0.0625rem;
-    /* the thin line between rows and around cells */
-    --line: var(--line-width) solid var(--line-color);
-    /* the round ends of pills and buttons */
-    --pill-radius: 3.125rem;
-    /* motion: quick at the start, a soft landing */
-    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --font-display: "Outfit", "Arial Black", Arial, sans-serif;
-    --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
-/* light theme: only when picked with the toggle in the nav (theme.js) */
+/* the light theme, only when picked with the toggle */
 :root[data-theme="light"] {
-    --background: #e4e4e4;
-    --foreground: #1a1a1a;
-    --surface: #f6f6f6;
-    --card-background: #cfcfcf;
+    --background: #fafafa;
+    --foreground: #0c0d0f;
+    --surface: #ffffff;
+    --card-background: #dedede;
     --line-color: #6f6f6f;
-    --glow: rgb(255 255 255 / 0.55);
-    --curtain: var(--foreground);
-    --curtain-text: var(--background);
-    color-scheme: light;
 }
 
-/* THEME SWITCH (theme.js): for the length of a switch nothing fades and nothing moves (the question card
-   is gone at once, the marquee and caret wait), so the page is restyled once and the picture in the circle
-   stays still while it grows, which phones need to keep up */
+:root {
+    --muted: color-mix(in srgb, var(--foreground) 74%, var(--background));
+    --line: 1px solid var(--line-color);
+    --thick: 2px solid var(--foreground);
+}
+
+:root {
+    color-scheme: dark;
+    --cover: #2a2a2a;
+    --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --nav-height: 4rem;
+    --frame: clamp(0.625rem, 1.7vw, 1.5rem);
+    --screen: calc(100svh - var(--nav-height) - 2 * var(--frame));
+    --gutter: clamp(1rem, 2.4vw, 2.5rem);
+    --font-text: "Archivo", "Arial", sans-serif;
+    --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --cover: #b9b9b9;
+}
+
+/* BASICS */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* keeps Windows settings (scrollbars, text size, high contrast) from changing the site */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + var(--frame));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-width: none;
+    forced-color-adjust: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+/* very big screens and 4k: everything grows along */
+@media (min-width: 2033px) {
+    html {
+        font-size: clamp(16px, min(100vw / 127, 100svh / 72), 26px);
+    }
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 1.0625rem/1.5 var(--font-text);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+}
+
+h1,
+p,
+ul,
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+:focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
+}
+
+h1 {
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-wrap: balance;
+}
+
+.icon-sprite {
+    position: absolute;
+}
+
+/* ARROWS: turn to the right when you point at their link */
+.arrow {
+    width: 0.8em;
+    height: 0.8em;
+    fill: currentColor;
+    flex: none;
+    transition: transform 300ms var(--fill-ease);
+}
+
+:is(a, button):focus-visible .arrow {
+    transform: translateX(0.15em) rotate(45deg);
+}
+
+/* square, with a hard shadow they are pressed into */
+.button,
+.pill,
+.nav-tabs a,
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 140ms var(--ease-out),
+        box-shadow 140ms var(--ease-out);
+}
+
+:is(.button, .pill, .nav-tabs a, .theme-toggle)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    clip-path: circle(0 at var(--reveal-at, 50% 50%));
+    pointer-events: none;
+    transition: clip-path 450ms var(--fill-ease);
+}
+
+.is-revealed::after {
+    clip-path: circle(var(--reveal-size, 100%) at var(--reveal-at, 50% 50%)) !important;
+}
+
+.reveal-still::after {
+    transition: none !important;
+}
+
+/* rows with a link fill from the edge the mouse crosses */
+.link-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1rem;
+    border-bottom: var(--line);
+}
+
+.link-row::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: var(--edge, top);
+    transition: transform 340ms var(--fill-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .link-row:hover::after {
+        transform: none;
+    }
+}
+
+/* links that are only text roll */
+.roll {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.roll > span {
+    display: block;
+    text-shadow:
+        0 1.4em,
+        0 -1.4em;
+    white-space: nowrap;
+    transition: transform 340ms var(--fill-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .arrow {
+        transform: translateX(0.15em) rotate(45deg);
+    }
+
+    :is(a, button):hover > .roll > span {
+        transform: translateY(calc(var(--roll, -1) * 1.4em));
+    }
+}
+
+.button,
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: var(--thick);
+    border-radius: 0;
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 4px 4px 0 var(--foreground);
+    font: 700 0.9375rem/1.2 var(--font-mono);
+}
+
+.button.is-filled,
+.pill.is-filled {
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: 4px 4px 0 var(--line-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .button:hover,
+    .pill:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--line-color);
+    }
+}
+
+.button:active,
+.pill:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--line-color);
+}
+
+/* SHEET: the frame around the whole site, its shadow covers what scrolls under it */
+.sheet {
+    padding: var(--frame);
+}
+
+.sheet::before {
+    content: "";
+    position: fixed;
+    inset: var(--frame);
+    z-index: 1030;
+    border: var(--line);
+    box-shadow: 0 0 0 calc(var(--frame) + 1px) var(--background);
+    pointer-events: none;
+}
+
+/* NAV: stays at the top while the page scrolls */
+.nav {
+    position: sticky;
+    top: var(--frame);
+    z-index: 1020;
+    display: flex;
+    align-items: stretch;
+    height: var(--nav-height);
+    background: var(--background);
+    border-bottom: var(--line);
+}
+
+.nav-logo {
+    display: grid;
+    place-items: center;
+    padding: 0 max(var(--gutter) - 0.25rem, 1rem);
+    border-right: var(--line);
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 1.375rem;
+    letter-spacing: -0.04em;
+}
+
+.nav-prompt {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    padding: 0 1rem;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 700 0.9375rem/1.5 var(--font-mono);
+}
+
+/* blinking terminal cursor */
+.caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.15em;
+    background: currentColor;
+    vertical-align: -0.18em;
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* the pills and the theme toggle */
+.nav-tabs,
+.nav-theme {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.7rem;
+    border-left: var(--line);
+    font: 700 0.9375rem/1 var(--font-mono);
+}
+
+.nav-tabs a,
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    height: 2.1rem;
+    padding: 0 0.95rem 0.1rem;
+    border: 1px solid var(--foreground);
+    border-radius: 2rem;
+    background: none;
+    color: inherit;
+    box-shadow: none;
+    transform: none !important;
+}
+
+.theme-toggle {
+    width: 2.1rem;
+    padding: 0;
+}
+
+.nav-tabs a.is-active {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .theme-toggle:hover {
+        box-shadow: none;
+    }
+}
+
+.theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.theme-icon-moon,
+[data-theme="light"] .theme-icon-sun {
+    display: none;
+}
+
+[data-theme="light"] .theme-icon-moon {
+    display: block;
+}
+
+/* only for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* the badge with the arrow grows over the whole button */
+.reveal-button {
+    --reveal-size: clamp(3rem, min(7.4svh, 4.8vw), 5.75rem);
+    --reveal-pad: clamp(0.4rem, 0.9svh, 0.75rem);
+    --reveal-time: 460ms cubic-bezier(0.44, 0, 0.56, 1);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: calc(var(--reveal-size) + var(--reveal-pad) * 2);
+    padding: 0 1.35em 0 calc(var(--reveal-size) + var(--reveal-pad) + 0.7em);
+    overflow: hidden;
+    border-radius: 10rem;
+    background: var(--foreground);
+    color: var(--background);
+    font: 900 clamp(1.375rem, 2.3vw, 3.125rem)/1 var(--font-text);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    transition: transform 200ms var(--ease-out);
+}
+
+.reveal-button > span {
+    transition: transform var(--reveal-time);
+}
+
+.reveal-button small {
+    margin-left: 0.25em;
+    font: 700 max(0.55em, 0.8125rem)/1 var(--font-mono);
+    letter-spacing: 0;
+    vertical-align: 0.45em;
+}
+
+.reveal-badge {
+    position: absolute;
+    top: var(--reveal-pad);
+    left: var(--reveal-pad);
+    width: var(--reveal-size);
+    height: var(--reveal-size);
+    border-radius: 50%;
+    background: var(--background);
+    transition: transform var(--reveal-time);
+}
+
+.reveal-button .arrow {
+    position: absolute;
+    top: calc(var(--reveal-pad) + var(--reveal-size) * 0.26);
+    left: calc(var(--reveal-pad) + var(--reveal-size) * 0.26);
+    width: calc(var(--reveal-size) * 0.48);
+    height: calc(var(--reveal-size) * 0.48);
+    color: var(--foreground);
+    transition: transform var(--reveal-time);
+}
+
+.reveal-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--foreground);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.reveal-button:focus-visible .reveal-badge {
+    transform: scale(var(--reveal-cover, 12));
+}
+
+.reveal-button:focus-visible .arrow.arrow {
+    transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .reveal-button:hover > span {
+        transform: translateX(8px);
+    }
+
+    .reveal-button:hover .reveal-badge {
+        transform: scale(var(--reveal-cover, 12));
+    }
+
+    .reveal-button:hover .arrow.arrow {
+        transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
+    }
+}
+
+.reveal-button:active {
+    transform: scale(0.97);
+}
+
+/* ABOUT: the portrait on the left, the story and the lists next to it */
+.photo {
+    position: relative;
+    flex: 1;
+    min-height: 12rem;
+    overflow: hidden;
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.distort-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.distort-canvas[hidden] {
+    display: none;
+}
+
+/* one box in cells: my address, the details and the signature */
+.direct {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    border: var(--thick);
+}
+
+.direct > * {
+    padding: clamp(0.6rem, 1.7svh, 2rem) clamp(1rem, 1.7vw, 2rem);
+}
+
+.direct > * + * {
+    border-top: var(--line);
+}
+
+.direct .direct-mail {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template: 1fr auto / 1fr 1fr;
+    padding: 0;
+    border-top: 0;
+    background: var(--foreground);
+    color: var(--background);
+}
+
+.direct-mail b {
+    grid-column: 1 / -1;
+    align-self: center;
+    padding: clamp(0.6rem, 2svh, 2.25rem) clamp(1rem, 1.7vw, 2rem);
+    font-size: 10.6cqi;
+    font-weight: 900;
+    font-stretch: 90%;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+}
+
+.direct-mail .button {
+    min-height: clamp(2.75rem, 6.2svh, 5.25rem);
+    border: 0;
+    border-top: var(--line);
+    border-bottom: var(--line);
+    box-shadow: none;
+    font-size: clamp(0.9375rem, 2.6cqi, 1.25rem);
+}
+
+.direct-mail .button + .button {
+    border-left: var(--line);
+}
+
+.direct-mail .button.button:is(:hover, :active) {
+    transform: none;
+    box-shadow: none;
+}
+
+/* FOOTER */
+.footer {
+    padding: 6rem var(--gutter) 1rem;
+}
+
+/* every letter is uncovered along the strokes of a pen */
+.signature {
+    flex: none;
+    height: 5.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.signature svg {
+    display: block;
+    width: auto;
+    height: 100%;
+    overflow: visible;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+.signature mask path {
+    fill: none;
+    stroke: #fff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+}
+
+.signature mask rect {
+    fill: #fff;
+    stroke: none;
+}
+
+.can-sign .signature mask :is(path, rect) {
+    opacity: 0;
+}
+
+.can-sign .signature.is-signing mask path {
+    animation: sign var(--time) linear var(--at) both;
+}
+
+.can-sign .signature.is-signing mask rect {
+    animation: sign-done 10ms var(--at) both;
+}
+
+@keyframes sign {
+    from {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+
+    1% {
+        opacity: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes sign-done {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.footer-foot > span {
+    flex: 1;
+    white-space: nowrap;
+}
+
+.footer-foot > span:last-child {
+    text-align: right;
+}
+
+/* the signature left of the year */
+.footer {
+    --sign: 4.5rem;
+    --sign-text: max(calc(var(--sign) * 0.34), 0.875rem);
+}
+
+.footer-sign {
+    font: 400 var(--sign-text)/1 var(--font-text);
+    letter-spacing: -0.01em;
+}
+
+.footer-sign .signature {
+    display: inline-block;
+    height: var(--sign);
+    margin-right: calc(var(--sign) * 0.16);
+    vertical-align: calc(var(--sign) * -0.149);
+}
+
+.footer .footer-foot {
+    align-items: baseline;
+    font-size: var(--sign-text);
+}
+
+.footer .footer-foot .roll {
+    vertical-align: -0.38em;
+}
+
+.footer-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 1.5rem;
+    font: 400 0.9375rem/1.5 var(--font-mono);
+}
+
+.footer-foot a {
+    display: inline-block;
+    margin-left: 1rem;
+    padding: 0.6rem 0 0;
+    border-bottom: 2px solid;
+    font-weight: 700;
+}
+
+/* the title that fills the last screen before it opens */
+.led-track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    will-change: transform;
+    image-rendering: pixelated;
+}
+
+/* 404, mail and noscript: the command and its error */
+.page-log {
+    margin-bottom: 1.25rem;
+    font: 400 1rem/1.6 var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+/* the links at the bottom */
+[hidden] {
+    display: none !important;
+}
+
+.link-name {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 900;
+    font-stretch: 110%;
+    line-height: 1.1;
+}
+
+.link-url {
+    font: 400 0.875rem/1.5 var(--font-mono);
+}
+
+.link-row > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* CARDS: the light mode question and the mail hint */
+.prompt-card {
+    position: fixed;
+    z-index: 1090;
+    display: grid;
+    gap: 0.75rem;
+    width: min(22rem, calc(100vw - 1.5rem));
+    padding: 1.1rem 1.25rem 1.35rem;
+    border: var(--thick);
+    background: var(--background);
+    box-shadow: 6px 6px 0 var(--line-color);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        visibility 180ms;
+}
+
+.prompt-card.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.prompt-card strong {
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.prompt-card-answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+}
+
+/* PAGE TRANSITION: covers the page until the script takes over */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+}
+
+.page-transition.is-covering {
+    visibility: visible;
+}
+
+.is-arriving .page-transition,
+.is-loading .page-transition {
+    visibility: visible;
+    background: var(--cover);
+    animation: uncover 0s 6s forwards;
+}
+
+.is-arriving .page-transition {
+    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+}
+
+.is-loading .page-transition {
+    background: var(--background);
+}
+
+@keyframes uncover {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* the count of the preloader */
+.cover-number {
+    position: fixed;
+    inset: 0;
+    z-index: 1111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    mix-blend-mode: difference;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    font: 900 min(38svh, 23vw)/0.8 var(--font-text);
+    font-stretch: 125%;
+    letter-spacing: -0.05em;
+    font-feature-settings: "tnum";
+    transition:
+        opacity 160ms ease,
+        visibility 0s 160ms;
+}
+
+.cover-number.is-counting {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+}
+
+.cover-number i {
+    margin-left: 0.3em;
+    transform: translateY(-1.35em);
+    font: 700 0.2em/1 var(--font-mono);
+    letter-spacing: 0;
+}
+
+/* THEME SWITCH: the new colours grow out of the toggle as a circle */
 .theme-switching,
 .theme-switching *,
 .theme-switching *::before,
@@ -108,19 +864,15 @@
     animation-play-state: paused !important;
 }
 
-/* the old colours stay as they are under the circle */
 ::view-transition-old(root) {
     animation: none;
 }
 
-/* the new colours grow out of the toggle as a circle (theme.js sets where, how big and how long). in css,
-   so the circle is there from the very first frame */
 ::view-transition-new(root) {
     mix-blend-mode: normal;
     animation: theme-reveal var(--reveal-time, 0.6s) var(--ease-out) both;
 }
 
-/* from nothing at the toggle to the far corner of the screen */
 @keyframes theme-reveal {
     from {
         clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
@@ -131,456 +883,323 @@
     }
 }
 
-/* every element counts padding and border inside its width */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-/* keeps Windows settings (scrollbars, text size, high contrast) from changing the site */
-html {
-    height: 100%;
-    scrollbar-width: none;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    forced-color-adjust: none;
-}
-
-/* hides the classic Windows scrollbar in Chrome and Edge, the page still scrolls */
-html::-webkit-scrollbar {
+/* CURSOR: one circle that inverts what is under it */
+.cursor {
+    position: fixed;
+    top: -1.625rem;
+    left: -1.625rem;
+    z-index: 2147483647;
     display: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 180ms ease;
 }
 
-/* browser zoom (ctrl + scroll) and Windows display scaling (75 %, 125 %, 150 %...) change how many
-   css pixels a window has. on desktop-sized windows everything is sized from the window instead, so
-   the page looks the same at any zoom or scaling: 1920 px wide = the designed 16 px text. the height
-   caps it, so a wide but short window still fits on one screen. phones keep 16 px. (like the mc site) */
-@media (min-width: 1200px) {
-    html {
-        font-size: clamp(13px, min(100vw / 120, 100dvh / 60), 26px);
-    }
+/* the arrow in the circle, over a project that is open */
+.cursor::after {
+    content: "";
+    width: 1.375rem;
+    height: 1.375rem;
+    background: #040507;
+    clip-path: polygon(19% 12%, 88% 12%, 88% 81%, 69% 81%, 69% 44%, 26% 88%, 12% 74%, 56% 31%, 19% 31%);
+    opacity: 0;
+    transform: translate(-40%, 40%);
+    transition:
+        opacity 160ms ease,
+        transform 260ms var(--ease-out);
 }
 
-/* Main body: the sheet fills the whole page */
-body {
-    margin: 0;
-    min-height: 100dvh;
-    display: flex;
-    padding: clamp(0.5rem, 2vw, 1.5rem);
-    background: var(--background);
-    color: var(--foreground);
-    font: max(12px, 0.875rem)/1.5 var(--font-mono);
-}
-
-/* no grey tap flash or double-tap wait, the buttons show their own press */
-a,
-button {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
-/* pressed: a small push in */
-:is(.pill, .icon-link, .footer-chip, .window-reload, .window-chip, .mail-copy, .mail-client):active {
-    scale: 0.97;
-}
-
-/* text selection and the typing caret in the site's colors */
-::selection {
-    background: var(--foreground);
-    color: var(--background);
-}
-
-/* the shell's input */
-input {
-    caret-color: var(--foreground);
-}
-
-/* links keep the text color and have no underline */
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* outline shown when moving around with the keyboard */
-:focus-visible {
-    outline: 0.19rem solid var(--foreground);
-    outline-offset: 0.19rem;
-}
-
-/* the sheet is a stack of bordered rows */
-.sheet {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    border: var(--line);
-}
-
-/* one bordered row of the sheet */
-.row {
-    flex: none;
-    display: grid;
-    border-bottom: var(--line);
-
-    &:last-child {
-        border-bottom: none;
-    }
-}
-
-/* rows made of columns get a line between them */
-:is(.nav, .lead, .content)>*+* {
-    border-left: var(--line);
-}
-
-/* one box inside a row */
-.cell {
-    padding: 0.75rem 0.875rem;
-    min-width: 0;
-}
-
-/* small uppercase label, never under 11px */
-.caption {
-    font-size: max(11px, 0.6875rem);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-/* blinking terminal cursor */
-.caret {
-    display: inline-block;
-    width: 0.6em;
-    height: 1.1em;
-    margin-left: 0.25rem;
-    background: var(--foreground);
-    animation: blink 1.1s steps(1) infinite;
-}
-
-/* nav */
-.nav {
-    grid-template-columns: 6rem 1fr auto;
-    align-items: stretch;
-
-    .nav-logo {
+/* the same arrow in the corner for fingers and the keyboard */
+@media (hover: hover) and (pointer: fine) {
+    .cursor-visible .cursor {
         display: grid;
-        place-items: center;
-        font: 900 1.75rem var(--font-display);
-        letter-spacing: -0.04em;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-        & a.nav-logo:hover {
-            background: var(--foreground);
-            color: var(--background);
-        }
+    .cursor-visible,
+    .cursor-visible *:not(input, textarea) {
+        cursor: none !important;
     }
 
-    .nav-prompt {
-        display: flex;
-        align-items: center;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
+    .cursor-away .cursor,
+    .cursor-on-field .cursor {
+        opacity: 0;
     }
 }
 
-/* the buttons on the right of the nav */
-.nav-tabs {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.5rem 0.625rem;
-}
-
-/* rounded button used in the nav and the panels */
-.pill {
-    border: var(--line-width) solid var(--foreground);
-    border-radius: var(--pill-radius);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 1.9375rem;
-    padding: 0 0.875rem 0.25rem;
-    background: var(--surface);
-    color: inherit;
-    font: 700 0.875rem/1 var(--font-mono);
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, scale 0.16s var(--ease-out);
-
-    /* hover only where there is a mouse, so a tap beside the button does not leave it filled on a phone */
-    &.is-active,
-    &.is-filled {
-        background: var(--foreground);
-        color: var(--background);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-        &:hover {
-            background: var(--foreground);
-            color: var(--background);
-        }
-    }
-}
-
-/* the menu pill is only for phones, where the other pills are hidden */
-.nav-tabs .nav-menu {
-    display: none;
-}
-
-/* title: a huge word, letters spread over the row, with two sliced echoes on top.
-   The row takes whatever height is left, the font size follows it (container units). */
-.title {
-    flex: 1 1 0;
-    min-height: 9rem;
-    container-type: size;
-    position: relative;
-    overflow: hidden;
-    padding: 0 clamp(0.875rem, 2vw, 1.75rem) 0.6rem;
-
-    .title-label {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        height: 2.5rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-
-        .title-star {
-            font-style: normal;
-            font-size: 1.5em;
-        }
-    }
-
-    .echo,
-    & h1 {
-        display: flex;
-        justify-content: space-between;
-        margin: 0;
-        font: 900 min(calc(100cqw / 5.2), calc((100cqh - 3.7rem) / 1.44)) var(--font-display);
-        letter-spacing: -0.04em;
-        white-space: nowrap;
-    }
-
-    .echo {
-        overflow: hidden;
-        line-height: 0.78;
-    }
-
-    .echo-far {
-        height: 0.2em;
-        opacity: 0.3;
-    }
-
-    .echo-near {
-        height: 0.34em;
-        opacity: 0.65;
-    }
-
-    & h1 {
-        line-height: 0.9;
-    }
-
-    /* the shorter word on shell.html */
-    &.compact {
-        flex: 0 0 clamp(11rem, 30vh, 18rem);
-
-        .echo,
-        & h1 {
-            font-size: min(calc(100cqw / 3.6), calc((100cqh - 3.7rem) / 1.44));
-        }
-    }
-}
-
-/* lead: intro text / caption / inverted jump button */
-.lead {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
-
-    .lead-text {
-        padding: clamp(0.4rem, 1.5vh, 1.25rem) clamp(0.875rem, 2vw, 1.75rem);
-
-        & p {
-            margin: 0 0 0.75rem;
-            font: 600 clamp(1rem, min(2.6vw, 3vh), 2rem) / 1.3 var(--font-display);
-            letter-spacing: -0.01em;
-        }
-
-        & em {
-            font: normal 400 clamp(1rem, 1.8vw, 1.5rem) var(--font-display);
-            opacity: 0.55;
-        }
-    }
-
-    .lead-caption {
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-end;
-        text-align: right;
-    }
-
-    .lead-cta {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background: var(--foreground);
-        color: var(--background);
-        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.75rem), calc(100% - 1.75rem) 100%, 0 100%);
-        transition: opacity 0.3s;
-
-        @media (hover: hover) and (pointer: fine) {
-            &:hover {
-                opacity: 0.85;
-            }
-        }
-
-        &:active {
-            opacity: 0.75;
-        }
-
-        .arrow {
-            font: 900 clamp(2.25rem, min(8vw, 10vh), 7.5rem) / 1 var(--font-display);
-        }
-    }
-}
-
-/* marquee (a block, not a grid, so the track is as wide as its text) */
-.marquee {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 0.125rem 0;
-    font: 400 clamp(1.1rem, 4vw, 1.6rem) / 1.6 var(--font-mono);
-
-    & span {
-        display: inline-block;
-        white-space: pre;
-        animation: scroll 22s linear infinite;
-        will-change: transform;
-        backface-visibility: hidden;
-    }
-
-    /* a marquee that is scrolled out of view rests (marquee.js), so it costs nothing while you cannot see it */
-    &.is-paused span {
-        animation-play-state: paused;
-    }
-}
-
-/* body: portrait + links fill the rest of the page */
-.content {
-    flex: 0 0 clamp(17rem, 36vh, 30rem);
-    min-height: 0;
-    overflow: hidden;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    grid-template-rows: minmax(0, 1fr);
-}
-
-/* left side: picture on top, name card below */
-.profile {
-    position: relative;
+/* ROWS: the sheet is a stack of rows with a line between them */
+.sheet {
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-
-    /* the photo box: the picture with the symbol grid on top of it */
-    .profile-photo {
-        position: relative;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-        border-bottom: var(--line);
-    }
-
-    & img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.35);
-    }
-
-    .profile-tag {
-        position: absolute;
-        top: 0.5rem;
-        left: 0.625rem;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.2rem;
-        background-color: var(--surface);
-        color: var(--foreground);
-        font-size: max(11px, 0.6rem);
-        line-height: 1;
-    }
-
-    .profile-info {
-        flex: none;
-        padding: 0.625rem 0.875rem;
-    }
+    min-height: 100svh;
 }
 
-/* possessed portrait: moving over the photo turns the cells under the pointer into flickering symbols
-   that fade back into the picture (pictureSymbols.js draws them on this one canvas) */
-.symbol-grid {
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.row {
+    border-bottom: var(--line);
+}
+
+/* TITLE: the word takes the height that is left, its squares may fly over the whole row */
+.title {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 11rem;
+    padding: 0.75rem var(--gutter) clamp(0.9rem, 2.2svh, 1.75rem);
+    overflow: hidden;
+}
+
+.title-label {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: clamp(0.5rem, 1.4svh, 1.25rem);
+    font: 700 0.9375rem/1.5 var(--font-mono);
+}
+
+.title-art {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+}
+
+.title canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    font: 700 0.9375rem / 1 var(--font-mono);
 }
 
-/* name card: lifts on hover and a spotlight follows the pointer */
-.profile-card {
+.title-plain {
+    margin: auto 0;
+    font-size: min(22vw, 20svh);
+    line-height: 0.85;
+    white-space: nowrap;
+}
+
+/* LEAD: what this is, and my address next to it */
+.lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.lead-text {
+    align-self: center;
+    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
+}
+
+.lead-text p:not(.page-log) {
+    font-size: clamp(1.375rem, min(2.3vw, 4svh), 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.lead.is-short {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.lead.is-short p {
+    font-size: clamp(1.375rem, min(2.9vw, 4.4svh), 3.75rem);
+}
+
+.lead > * + * {
+    border-left: var(--line);
+}
+
+.lead-side {
+    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
+}
+
+.page-log {
+    margin-bottom: 1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.lead .direct {
+    border-block: 0;
+    border-right: 0;
+}
+
+.lead .direct-mail b {
+    padding: clamp(0.5rem, 1.4svh, 1.25rem) var(--gutter);
+    font-size: clamp(1.625rem, min(9.6cqi, 7svh), 5.5rem);
+}
+
+.lead .direct-mail .button {
+    min-height: clamp(2.75rem, 5svh, 4rem);
+    border-bottom: 0;
+}
+
+/* copy and open mail fill from the edge the mouse crosses, like the link rows */
+.direct-mail .button::after {
+    inset: 0;
+    clip-path: none;
+    transform: scaleY(0);
+    transform-origin: var(--edge, top);
+    transition: transform 340ms var(--fill-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .direct-mail .button:hover::after {
+        transform: none;
+    }
+}
+
+/* TICKER: the led board */
+.ticker {
     position: relative;
+    height: clamp(2.5rem, 5svh, 4.5rem);
     overflow: hidden;
-    isolation: isolate;
-    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.led-track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    will-change: transform;
+    image-rendering: pixelated;
+}
+
+/* CONTENT: the portrait on the left, the links next to it */
+.content {
+    display: grid;
+    flex: 0 0 clamp(18rem, 34svh, 36rem);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.content.is-list {
+    flex-basis: auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.profile {
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
-    background: var(--card-background);
-    color: var(--foreground);
-    border-radius: 1.625rem;
-    padding: 0.875rem 1.125rem 1rem;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: radial-gradient(circle 9rem at var(--x, 50%) var(--y, 50%), var(--glow), transparent);
-        opacity: 0;
-        transition: opacity 0.3s;
-    }
-
-    .card-label {
-        display: block;
-        font-size: max(11px, 0.75rem);
-        opacity: 0.7;
-    }
-
-    .card-name {
-        font: 900 clamp(1.75rem, min(5vw, 6vh), 3.5rem) / 0.95 var(--font-display);
-        letter-spacing: -0.04em;
-    }
-
-    .card-asterisk {
-        display: inline-block;
-        margin-left: 0.05em;
-        font-size: 0.5em;
-        vertical-align: top;
-        transition: transform 0.6s;
-    }
+    min-height: 0;
+    border-right: var(--line);
 }
 
-/* hover: the card lifts with a hard shadow and a spotlight follows the cursor (cardSpotlight.js sets --x and --y) */
+.profile .photo {
+    min-height: 0;
+}
+
+.profile-card {
+    flex: none;
+    padding: clamp(0.5rem, 1.2svh, 1rem) var(--gutter) clamp(0.6rem, 1.4svh, 1.1rem);
+    border-top: var(--line);
+}
+
+.profile-card small {
+    display: block;
+    color: var(--muted);
+    font: 400 0.9375rem/1.4 var(--font-mono);
+}
+
+.profile-card b {
+    display: block;
+    font: 900 clamp(1.625rem, min(3.1vw, 5svh), 3.5rem)/1.05 var(--font-text);
+    letter-spacing: -0.03em;
+}
+
+.card-asterisk {
+    display: inline-block;
+    margin-left: 0.05em;
+    font-size: 0.6em;
+    vertical-align: top;
+    transition: transform 600ms var(--ease-out);
+}
+
+/* LINKS: a row per link, the badge in the button grows when you point at the row */
+.links {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.links .link-row {
+    flex: 1;
+    gap: clamp(0.75rem, 1.6vw, 2rem);
+    min-height: 0;
+    padding: 0.3rem var(--gutter);
+}
+
+.links .link-row:last-child {
+    border-bottom: 0;
+}
+
+.link-number {
+    align-self: center;
+    color: var(--muted);
+    font: 400 0.875rem/1 var(--font-mono);
+}
+
+.links .link-text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 clamp(0.75rem, 1.4vw, 1.75rem);
+}
+
+.links .link-name {
+    font-size: clamp(1.375rem, min(3vw, 4.1svh), 3.75rem);
+    font-stretch: 100%;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.is-list .link-row {
+    padding-block: clamp(0.4rem, 1svh, 0.9rem);
+}
+
+.links .reveal-button {
+    --reveal-size: clamp(1.75rem, 3.5svh, 3rem);
+    --reveal-pad: 0.25rem;
+    padding: 0 1em 0 calc(var(--reveal-size) + var(--reveal-pad) + 0.55em);
+    font-size: clamp(1.0625rem, min(1.4vw, 2.3svh), 1.75rem);
+}
+
+.link-row:focus-visible .reveal-badge {
+    transform: scale(var(--reveal-cover, 12));
+}
+
+.link-row:focus-visible .reveal-button .arrow {
+    transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
+}
+
+.link-row:active .reveal-button {
+    transform: scale(0.95);
+}
+
 @media (hover: hover) and (pointer: fine) {
-    .profile-card:hover {
-        transform: translate(-0.1875rem, -0.1875rem);
-        box-shadow: 0.375rem 0.375rem 0 var(--line-color);
+    .link-row:hover .reveal-button > span {
+        transform: translateX(8px);
     }
 
-    .profile-card:hover::after {
-        opacity: 1;
+    .link-row:hover .reveal-badge {
+        transform: scale(var(--reveal-cover, 12));
+    }
+
+    .link-row:hover .reveal-button .arrow.arrow {
+        transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
     }
 
     .profile-card:hover .card-asterisk {
@@ -588,1239 +1207,139 @@ a {
     }
 }
 
-/* touch: the same effect while a finger presses the card (cardSpotlight.js adds is-touched and keeps it a moment after the finger lifts) */
-.profile-card.is-touched {
-    transform: translate(-0.1875rem, -0.1875rem);
-    box-shadow: 0.375rem 0.375rem 0 var(--line-color);
+/* FOOTER: the signature left, my other sites right */
+.footer {
+    --sign: clamp(3rem, 6svh, 4.5rem);
+    padding: 0.25rem var(--gutter) 0.75rem;
 }
 
-/* same effect on a phone while the card is held */
-.profile-card.is-touched::after {
-    opacity: 1;
+.footer-foot a {
+    padding-top: 0.2rem;
 }
 
-/* the asterisk turns while the card is held, like on hover */
-.profile-card.is-touched .card-asterisk {
-    transform: rotate(180deg);
-}
-
-/* touch screens: no hover, so the hold effect is used instead */
-@media (hover: none) {
-    .profile-card {
-        -webkit-user-select: none;
-        user-select: none;
-        -webkit-touch-callout: none;
-    }
-}
-
-/* links: big rows, circular fill on hover */
-.link-list {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-}
-
-/* the hover fill of the link rows and the icon buttons: a circle grows from the middle behind them,
-   and their text turns the other color */
-:is(.link-row, .icon-link) {
-    --clr: var(--foreground);
-    position: relative;
-    overflow: hidden;
-    z-index: 0;
-    transition: color 0.25s ease, scale 0.16s var(--ease-out);
-
-    &::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 150%;
-        min-height: 150%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: var(--clr);
-        transform: translate(-50%, -50%) scale(0);
-        transition: transform 0.3s var(--ease-out);
-        z-index: -1;
-    }
-}
-
-/* filled: with keyboard focus and while pressed */
-:is(.link-row, .icon-link):is(:focus-visible, :active) {
-    color: var(--background);
-
-    &::after {
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-/* and on hover, only where there is a mouse */
-@media (hover: hover) and (pointer: fine) {
-    :is(.link-row, .icon-link):hover {
-        color: var(--background);
-
-        &::after {
-            transform: translate(-50%, -50%) scale(1);
-        }
-    }
-
-    .link-row:hover .link-go {
-        background: var(--background);
-        color: var(--foreground);
-    }
-}
-
-/* one link: number, name, address and the GO button */
-.link-row {
-    flex: 1 1 0;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: clamp(0.625rem, 2vw, 1.5rem);
-    padding: 0.375rem clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line);
-
-    &:last-child {
-        border-bottom: none;
-    }
-
-    .link-number {
-        align-self: start;
-        margin-top: 0.375rem;
-        font-size: max(11px, 0.75rem);
-        font-style: normal;
-        opacity: 0.6;
-    }
-
-    .link-name {
-        display: inline-block;
-        font: 800 clamp(1.25rem, min(5vw, 4.4vh), 4rem) / 1 var(--font-display);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-    }
-
-    .link-url {
-        display: inline-block;
-        margin-left: 1rem;
-        font-size: max(11px, 80%);
-        opacity: 0.75;
-    }
-
-    .link-go {
-        justify-self: end;
-        padding: 0.25rem 1.5rem;
-        border-radius: var(--pill-radius);
-        background: var(--foreground);
-        color: var(--background);
-        font: 900 1.25rem var(--font-display);
-        white-space: nowrap;
-        transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    &:is(:focus-visible, :active) .link-go {
-        background: var(--background);
-        color: var(--foreground);
-    }
-}
-
-/* the arrow in a button or link card (GO ↗): drawn from a small svg in a box as tall as the capitals
-   (1cap) and as wide as the ↗ of outfit it replaces (so buttons keep their width), that sits on the text's
-   line, so it lines up with the letters in every font and size. the ↗ in the html is only a fallback and
-   is pushed out of the box. when its link or button is pointed at, it turns to point straight to the right
-   and moves a little that way, a clear "go" */
-.go-arrow {
-    display: inline-block;
-    width: 0.776em;
-    height: 1cap;
-    overflow: hidden;
-    background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.9'%3E%3Cpath d='M2.5 13.5 13 3M5 2.5h8.5V11'/%3E%3C/svg%3E") center / contain no-repeat;
-    text-indent: 100%;
-    white-space: nowrap;
-    transition: transform 0.3s var(--ease-out);
-}
-
-/* pointing at the link or button it sits in (or reaching it with the keyboard) */
-:is(a, button):focus-visible .go-arrow {
-    transform: translateX(0.15em) rotate(45deg);
-}
-
-/* the same on hover, only where there is a mouse */
-@media (hover: hover) and (pointer: fine) {
-    :is(a, button):hover .go-arrow {
-        transform: translateX(0.15em) rotate(45deg);
-    }
-}
-
-/* the close and down icons, drawn like the go arrow */
-.close-icon,
-.down-icon {
-    display: inline-block;
-    width: 1cap;
-    height: 1cap;
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-}
-
-/* close */
-.close-icon {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23000' stroke-width='2.9'%3E%3Cpath d='M3 3l10 10M13 3 3 13'/%3E%3C/svg%3E");
-    margin-left: 0.5em;
-}
-
-/* jump down */
-.down-icon {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M8 1v13M2.5 8.5 8 14l5.5-5.5'/%3E%3C/svg%3E");
-}
-
-/* overlay: dimmed veil + panel (who? / links?) */
-.veil {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-modal);
-    display: grid;
-    place-items: center;
-    padding: clamp(0.75rem, 3vw, 2rem);
-    /* no live blur: blurring the whole window was redone on every frame and lagged badly on windows.
-       a strong tint keeps the panel easy to read and costs nothing */
-    background: color-mix(in srgb, var(--background) 86%, transparent);
-    /* pointer-events off keeps the hidden close button from being tapped */
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, visibility 0s 0.2s;
-
-    &.is-open {
-        visibility: visible;
-        opacity: 1;
-        pointer-events: auto;
-        transition: opacity 0.25s ease;
-    }
-}
-
-/* while the veil is open nothing behind it moves (title, marquee, carets): no work is spent on a page nobody can see */
-body.popup-open .sheet :is(*, *::before, *::after) {
-    animation-play-state: paused !important;
-}
-
-/* the box inside the veil */
-.panel {
-    width: min(35rem, 100%);
-    max-height: 100%;
-    overflow: auto;
-    background: var(--background);
-    border: var(--line-width) solid var(--foreground);
-    border-radius: 1.625rem;
-    animation: rise 0.3s var(--ease-out);
-
-    &[hidden] {
-        display: none;
-    }
-
-    .panel-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.625rem 0.75rem 0.625rem 1.125rem;
-        border-bottom: var(--line);
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
-    .panel-body img {
-        display: block;
-        width: 100%;
-        /* the height comes from the shape below, not from the picture's own size in the html */
-        height: auto;
-        aspect-ratio: 16 / 10;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.35);
-        border-bottom: var(--line);
-    }
-
-    .panel-body .profile-info {
-        padding: 0.875rem;
-        border-bottom: var(--line);
-    }
-
-    .panel-body+.link-row {
-        border-top: var(--line);
-    }
-
-    & > .link-row {
-        border-bottom: none;
-    }
-
-    .link-row {
-        flex: none;
-        padding: 0.875rem 1.125rem;
-
-        .link-name {
-            font-size: clamp(1.4rem, 6vw, 2.1rem);
-        }
-
-        /* the panel is narrow: every address goes on its own line under the name, so a long one
-           (like the mastodon handle) never breaks halfway with an odd indent */
-        .link-url {
-            display: block;
-            margin: 0.25rem 0 0;
-        }
-    }
-}
-
-/* icon row of the menu panel: only shown on phones, where it replaces the six link rows (icons by Phosphor Icons) */
-.panel-icons {
-    display: none;
-}
-
-/* one icon button in the icon row */
-.icon-link {
-    display: grid;
-    place-items: center;
-    height: 4.25rem;
-
-    & + & {
-        border-left: var(--line);
-    }
-
-    & svg {
-        width: 1.75rem;
-        height: 1.75rem;
-        fill: currentColor;
-    }
-}
-
-/* shell */
-.terminal {
-    flex: 1 1 0;
-    min-height: 12rem;
-    display: flex;
-    flex-direction: column;
-    padding: 0.875rem;
-
-    .terminal-hint {
-        margin: 0 0 0.5rem;
-        font-size: max(11px, 0.75rem);
-        opacity: 0.7;
-    }
-
-    .terminal-log {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-        font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
-        white-space: pre-wrap;
-        word-break: break-word;
-
-        & div {
-            padding: 0.0625rem 0;
-        }
-
-        & a {
-            text-decoration: underline;
-            text-underline-offset: 0.1875rem;
-
-            &:hover {
-                background: var(--foreground);
-                color: var(--background);
-            }
-        }
-
-        .terminal-error {
-            grid-template-columns: auto 1fr;
-            align-items: baseline;
-        }
-
-        .terminal-badge {
-            padding: 0.0625rem 0.625rem 0.125rem;
-            border-radius: var(--pill-radius);
-            background: var(--foreground);
-            color: var(--background);
-            font-size: max(11px, 0.6875rem);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .terminal-message {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .terminal-tip {
-            grid-column: 2;
-            font-size: max(11px, 0.75rem);
-            opacity: 0.7;
-        }
-
-        .terminal-command {
-            margin-top: 0.5rem;
-            font-weight: 700;
-        }
-
-        .terminal-note {
-            font-size: max(11px, 0.75rem);
-            opacity: 0.7;
-        }
-
-        .terminal-row {
-            display: grid;
-            gap: 0.125rem 1rem;
-            padding: 0.5rem 0;
-            border-bottom: var(--line);
-            white-space: normal;
-        }
-
-        .terminal-help {
-            grid-template-columns: 9.5rem 1fr;
-        }
-
-        .terminal-usage {
-            font-weight: 700;
-        }
-
-        .terminal-about {
-            opacity: 0.75;
-        }
-
-        .terminal-link {
-            grid-template-columns: 1.5rem 6.5rem 1fr;
-            text-decoration: none;
-        }
-
-        .terminal-number {
-            opacity: 0.6;
-        }
-
-        .terminal-name {
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .terminal-address {
-            min-width: 0;
-            overflow-wrap: anywhere;
-            opacity: 0.75;
-        }
-
-        .terminal-link:hover .terminal-address {
-            opacity: 1;
-        }
-    }
-
-    .terminal-prompt {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 0.375rem;
-        font-weight: 700;
-
-        & input {
-            flex: 1;
-            min-width: 0;
-            padding: 0.375rem 0.875rem;
-            background: var(--surface);
-            border: var(--line-width) solid var(--foreground);
-            border-radius: var(--pill-radius);
-            color: var(--foreground);
-            font: inherit;
-        }
-    }
-}
-
-/* footer */
-.site-footer {
-    padding: 0.5rem 0.875rem;
-
-    /* the narrowest phones: less room on the sides, so the bar keeps its one line */
-    @media (max-width: 19.375rem) {
-        padding-inline: 0.5rem;
-    }
-}
-
-/* the footer bar: one filled pill with the name, the year and small chips, centred on desktop like the old
-   footer, the name left and the chips right on phones (the same bar as on the blog and the minecraft site) */
-.footer-pill {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    /* as tall as the old footer: the same padding around a line of the same height (see the chips) */
-    padding: 0.375rem 0.375rem 0.375rem 1rem;
-    border-radius: var(--pill-radius);
-    background: var(--foreground);
-    color: var(--background);
-
-    /* desktop: everything centred in the bar, like the old footer, with even room on both ends */
-    @media (min-width: 761px) {
-        justify-content: center;
-        gap: 1.25rem;
-        padding-inline: 0.375rem;
-    }
-
-    /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
-    @media (max-width: 19.375rem) {
-        gap: 0.5rem;
-        padding-left: 0.75rem;
-    }
-
-    /* narrower still: the two halves stack, centred, in a bar with softer corners instead of a long oval */
-    @media (max-width: 17.1875rem) {
-        justify-content: center;
-        padding: 0.5rem;
-        border-radius: 1.25rem;
-    }
-
-    /* each half on one line: the name and the year lined up on their text, the chips side by side */
-    &>span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.375rem;
-    }
-
-    /* the name: heavy capitals in outfit, like the titles, only small */
-    & b {
-        font: 900 0.875rem / 1 var(--font-display);
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-    }
-
-    /* the year: small mono, faded */
-    & small {
-        font: 400 max(11px, 0.6875rem) var(--font-mono);
-        opacity: 0.65;
-    }
-
-    /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
-       the text flips halfway through, like the other pills, so the word never fades away */
-    .footer-chip {
-        position: relative;
-        padding-inline: 0.65rem;
-        border-radius: var(--pill-radius);
-        background: var(--background);
-        box-shadow: inset 0 0 0 var(--line-width) var(--background);
-        color: var(--foreground);
-        /* outfit, like the name: it sits in the middle of its line the same way in every browser (space mono sits
-           higher in chrome than in firefox). one line as tall as a line of the old footer's 13px text, so the bar
-           keeps its height and the screen above it does not move */
-        font: 700 max(11px, 0.75rem) / 1.21875rem var(--font-display);
-        letter-spacing: 0.02em;
-        text-decoration: none;
-        transition: background-color 0.2s ease, color 0s 0.1s, scale 0.16s var(--ease-out);
-
-        /* the narrowest phones: a little slimmer */
-        @media (max-width: 19.375rem) {
-            padding-inline: 0.5rem;
-        }
-
-        /* a taller tap target than it looks */
-        &::before {
-            content: "";
-            position: absolute;
-            inset: -0.375rem -0.125rem;
-        }
-
-        /* reached with the keyboard */
-        &:focus-visible {
-            background: transparent;
-            color: var(--background);
-        }
-
-        /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
-        @media (hover: hover) and (pointer: fine) {
-            &:hover {
-                background: transparent;
-                color: var(--background);
-            }
-        }
-    }
-}
-
-/* preloader */
-.preloader {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-preloader);
-    display: flex;
-    padding: clamp(0.5rem, 2vw, 1.5rem);
-    background: var(--background);
-    transition: opacity 0.45s, visibility 0s 0.45s;
-
-    &.is-done {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    .preloader-frame {
-        flex: 1;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        border: var(--line);
-    }
-
-    .preloader-box {
-        width: min(22rem, 100%);
-        font-weight: 700;
-    }
-
-    .preloader-text {
-        margin: 0 0 0.75rem;
-        white-space: nowrap;
-    }
-
-    .preloader-bar {
-        height: 1.375rem;
-        padding: 0.1875rem;
-        border: var(--line-width) solid var(--foreground);
-        border-radius: var(--pill-radius);
-    }
-
-    .preloader-fill {
-        display: block;
-        width: 0;
-        height: 100%;
-        border-radius: var(--pill-radius);
-        background: var(--foreground);
-    }
-
-    .preloader-count {
-        margin: 0.5rem 0 0;
-        text-align: right;
-        font: 900 clamp(3rem, 12vw, 6rem) / 1 var(--font-display);
-        letter-spacing: -0.04em;
-    }
-}
-
-/* page transition: a curtain wipes up between index.html and shell.html */
-.page-transition {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-curtain);
-    display: grid;
-    place-items: center;
-    background: var(--curtain);
-    color: var(--curtain-text);
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(100%);
-    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
-
-    &.is-covering,
-    &.is-exiting {
-        visibility: visible;
-        pointer-events: all;
-    }
-
-    &.is-covering {
-        transform: translateY(0);
-    }
-
-    &.is-exiting {
-        transform: translateY(-100%);
-    }
-
-    .page-transition-logo {
-        font: 900 clamp(4rem, 14vw, 10rem) / 1 var(--font-display);
-        letter-spacing: -0.04em;
-    }
-}
-
-/* set by the script in <head> when the preloader already played this visit, so it never shows twice */
-.has-loaded .preloader {
-    display: none;
-}
-
-/* set by the script in <head> before the first paint, so the new page starts covered and no preloader flashes */
-.is-arriving {
-
-    .preloader {
-        display: none;
-    }
-
-    .page-transition {
-        visibility: visible;
-        transform: translateY(0);
-        transition: none;
-    }
-}
-
-/* rotate notice: only on touch devices that are short and wide (a phone turned sideways), never for a desktop window or the keyboard opening in portrait */
-.rotate-notice {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-rotate);
-    padding: 0.5rem;
-    background: var(--background);
-    touch-action: none;
-    overscroll-behavior: contain;
-
-    .rotate-notice-frame {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 2.5rem;
-        padding: 1rem;
-        border: var(--line);
-    }
-
-    .rotate-notice-icon {
-        position: relative;
-        flex: none;
-        width: 2.75rem;
-        height: 5rem;
-        border: 0.125rem solid var(--foreground);
-        border-radius: 0.6rem;
-        animation: rotate-phone 2.8s ease-in-out infinite;
-
-        & span {
-            position: absolute;
-            top: 0.375rem;
-            left: 50%;
-            width: 0.875rem;
-            height: 0.125rem;
-            background: var(--foreground);
-            transform: translateX(-50%);
-        }
-    }
-
-    .rotate-notice-text p {
-        margin: 0;
-    }
-
-    .rotate-notice-prompt {
-        font-weight: 700;
-    }
-
-    .rotate-notice-title {
-        margin: 0.375rem 0 0.25rem;
-        font: 900 clamp(1.75rem, 6vw, 2.75rem) / 1 var(--font-display);
-        letter-spacing: -0.03em;
-    }
-
-    .rotate-notice-hint {
-        font-size: max(12px, 0.75rem);
-        opacity: 0.7;
-    }
-}
-
-/* a phone held sideways: ask to rotate it back */
-@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (min-width: 520px) and (max-width: 950px) and (max-height: 500px) {
-    .rotate-notice {
-        display: flex;
-    }
-}
-
-/* cursor (fine pointers only) */
-.cursor-dot,
-.cursor-outline {
-    display: none;
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    z-index: var(--z-cursor);
-    /* inverts what is under it: the cursor is black on white parts of the page and white on dark parts.
-       a filter on its own few pixels, not a blend mode: blending made the browser redraw the whole page on every frame */
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
-    will-change: transform;
-    transition: opacity 0.3s;
-}
-
-/* the negative margin centers them on the pointer, so the script only has to move them with transform */
-.cursor-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    margin: -0.225rem 0 0 -0.225rem;
-}
-
-/* how much of the middle of the ring is left alone (only the 0.125rem edge inverts), animated when it fills in */
-@property --cursor-hole {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0%;
-}
-
-/* the ring that trails behind the dot (cursor.js also makes it bigger over a link and smaller on a click).
-   the mask keeps only its edge, so only the edge inverts */
-.cursor-outline {
-    --cursor-hole: calc(100% - 0.125rem);
-    width: 1.875rem;
-    height: 1.875rem;
-    margin: -0.9375rem 0 0 -0.9375rem;
-    -webkit-mask: radial-gradient(closest-side, transparent var(--cursor-hole), #000 calc(var(--cursor-hole) + 0.05rem));
-    mask: radial-gradient(closest-side, transparent var(--cursor-hole), #000 calc(var(--cursor-hole) + 0.05rem));
-    transition: --cursor-hole 0.25s, opacity 0.3s;
-}
-
-/* over a link or button (cursor.js adds cursor-on-link): the ring fills in and inverts everything
-   under it, while the dot fades out. It is clear at a glance what you can click */
-body.cursor-on-link {
-
-    .cursor-outline {
-        --cursor-hole: 0%;
-    }
-
-    .cursor-dot {
-        opacity: 0;
-    }
-}
-
-/* mouse only: hide the real cursor once the custom one has appeared */
-@media (hover: hover) and (pointer: fine) {
-
-    body.cursor-visible,
-    body.cursor-visible * {
-        cursor: none !important;
-    }
-
-    body.cursor-visible {
-
-        .cursor-dot,
-        .cursor-outline {
-            display: block;
-        }
-    }
-
-    /* the mouse has left the window: the cursor fades out */
-    body.cursor-away {
-
-        .cursor-dot,
-        .cursor-outline {
-            opacity: 0;
-        }
-    }
-}
-
-/* blink: fades the caret in and out */
-@keyframes blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-/* scroll: slides the marquee one phrase to the left, then loops */
-@keyframes scroll {
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
-/* rotate-phone: turns the phone icon on the rotate notice */
-@keyframes rotate-phone {
-
-    0%,
-    15% {
-        transform: rotate(-90deg);
-    }
-
-    45%,
-    85% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(-90deg);
-    }
-}
-
-/* rise: panel slides up while it fades in */
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(1.125rem) scale(0.97);
-    }
-}
-
-/* ------------------------------ */
-/* SHORT SCREENS (up to ~820px)   */
-/* ------------------------------ */
-@media (max-height: 820px) {
-    .lead {
-        display: none;
+/* SHORT LAPTOPS */
+@media (min-width: 961px) and (max-height: 780px) {
+    :root {
+        --nav-height: 3.25rem;
+        --frame: 0.75rem;
     }
-}
 
-/* short desktop windows (Windows scaling at 150% makes the window short): tighter rows so the page fits without scrolling */
-@media (max-height: 660px) and (min-width: 761px) {
     .title {
-        min-height: 6rem;
+        min-height: 8.5rem;
     }
 
-    .marquee {
-        font-size: 1.1rem;
-        line-height: 1.4;
-    }
-
-    .content {
-        flex-basis: 13.5rem;
-    }
-
-    .link-row .link-name {
-        font-size: 1.25rem;
-    }
-
-    .site-footer {
-        padding: 0.25rem 0.875rem;
-    }
-}
-
-/* very short desktop windows (a 768p laptop at 150%): even tighter rows */
-@media (max-height: 560px) and (min-width: 761px) {
-    .title,
-    .title.compact {
-        flex-basis: auto;
-        min-height: 5.5rem;
-    }
-
-    /* room for the shell title to stay readable */
-    .title.compact {
-        min-height: 7rem;
-    }
-
-    .content {
-        flex-basis: 11.5rem;
-    }
-
-    .terminal {
-        min-height: 5rem;
-    }
-
-    .link-row {
-        padding-block: 0;
-    }
-
-    .site-footer {
-        padding-block: 0.125rem;
-    }
-
-    .link-row .link-name {
-        font-size: 1.125rem;
-    }
-
-    .profile .profile-info,
-    .profile-card {
-        padding-block: 0.375rem;
-    }
-}
-
-/* ------------------------------ */
-/* MOBILE (up to ~760px width)    */
-/* ------------------------------ */
-@media (max-width: 760px) {
-    .veil {
-        padding: clamp(0.5rem, 2vw, 1.5rem);
-    }
-
-    #panel-links {
-        align-self: start;
-    }
-
-    #panel-links .panel-head {
-        padding: 0.8125rem 0.5rem 0.875rem 1.125rem;
-    }
-
-    #panel-links .panel-body {
+    .title-label {
         display: none;
     }
 
-    #panel-links .panel-body+.link-row {
-        border-top: none;
+    .content {
+        flex-basis: 15.5rem;
     }
 
-    #panel-links>.link-row {
-        border-bottom: var(--line);
+    .content.is-list {
+        flex-basis: auto;
     }
 
-    #panel-links .panel-icons {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
+    .footer {
+        --sign: 2.5rem;
+        padding-bottom: 0.5rem;
+    }
+}
+
+/* TABLETS */
+@media (max-width: 960px) {
+    .title {
+        flex: none;
+        height: clamp(9rem, 32vw, 19rem);
     }
 
-    .terminal .terminal-log .terminal-help {
-        grid-template-columns: 1fr;
-        gap: 0.125rem;
+    .content {
+        flex: 1 0 auto;
     }
 
-    .terminal .terminal-log .terminal-link {
-        grid-template-columns: 1.5rem 1fr;
+    .links .link-row {
+        min-height: 4rem;
+    }
+}
+
+/* PHONES */
+@media (max-width: 760px) {
+    .nav-user,
+    .link-number {
+        display: none;
     }
 
-    .terminal .terminal-log .terminal-address {
-        grid-column: 2;
+    .nav-tabs,
+    .nav-theme {
+        padding: 0 0.5rem;
     }
 
-    .nav {
-        grid-template-columns: 4rem 1fr auto;
+    .nav-tabs a,
+    .theme-toggle {
+        height: 2.5rem;
+    }
 
-        .nav-prompt {
-            padding: 0.75rem 0.625rem;
-            font-size: max(11px, 0.8125rem);
-        }
+    .theme-toggle {
+        width: 2.5rem;
+    }
 
-        .nav-tabs {
-            padding: 0.5rem;
-        }
-
-        .nav-tabs .pill {
-            display: none;
-        }
-
-        .nav-tabs .nav-menu {
-            display: inline-flex;
-        }
+    .title {
+        min-height: 0;
+        height: 37vw;
     }
 
     .lead {
-        display: none;
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .title,
-    .title.compact {
-        flex: 0 0 clamp(8rem, 20dvh, 11rem);
+    .lead.is-short {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lead.is-short p {
+        font-size: clamp(1.375rem, min(2.9vw, 4.4svh), 3.75rem);
+    }
+
+    .lead > * + * {
+        border-left: 0;
+        border-top: var(--line);
     }
 
     .content {
-        flex: 1 1 auto;
-        min-height: 28rem;
-        grid-template-columns: 1fr;
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    :is(.nav, .lead, .content)>*+* {
-        border-left: none;
-    }
-
-    .content>*+* {
-        border-top: var(--line);
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .profile {
         flex-direction: row;
-        height: 20dvh;
-
-        .profile-photo {
-            flex: none;
-            width: 38%;
-            height: 100%;
-            border-bottom: none;
-            border-right: var(--line);
-        }
-
-        .profile-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .profile-tag {
-            top: 0.25rem;
-            left: 0.25rem;
-            padding: 0.16rem;
-        }
+        height: 9.5rem;
+        border-right: 0;
+        border-bottom: var(--line);
     }
 
-    .link-row {
-        grid-template-columns: 1fr auto;
-
-        .link-number {
-            display: none;
-        }
-
-        .link-name,
-        .link-url {
-            display: block;
-        }
-
-        .link-url {
-            margin: 0.25rem 0 0;
-        }
-
-        .link-go {
-            padding: 0.25rem 1rem;
-        }
-    }
-}
-
-/* very narrow phones: the prompt drops the user and host, so ~$ ls is never cut off */
-@media (max-width: 360px) {
-    .prompt-host {
-        display: none;
-    }
-}
-
-/* touch screens: 16px inputs so the phone does not zoom in */
-@media (hover: none) {
-    .terminal .terminal-prompt input {
-        padding: 0.625rem 1rem;
-        font-size: 1rem;
-    }
-}
-
-/* the light / dark toggle in the nav: a square pill with a phosphor icon, the sun in dark mode
-   (click for light) and the moon in light mode (click for dark). it only shows once the script is
-   there (firstPaint.js adds can-theme), and stays on phones, where the other pills fold into the menu */
-.theme-toggle {
-    display: none;
-}
-
-/* square, the same height as the other pills; the two icons sit on top of each other */
-:root.can-theme .nav-tabs .pill.theme-toggle {
-    display: inline-flex;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    width: 1.9375rem;
-    padding: 0;
-    overflow: hidden;
-}
-
-/* the icons follow the pill's text colour, so they flip with it on hover */
-.theme-icon {
-    position: absolute;
-    width: 1.125rem;
-    height: 1.125rem;
-    transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
-}
-
-/* dark mode: the sun is out, the moon waits below the edge */
-.theme-icon-moon {
-    opacity: 0;
-    transform: translateY(110%) rotate(-60deg);
-}
-
-/* light mode: the sun sets, the moon rises */
-:root[data-theme="light"] .theme-icon-sun {
-    opacity: 0;
-    transform: translateY(-110%) rotate(60deg);
-}
-
-/* and the moon takes its place */
-:root[data-theme="light"] .theme-icon-moon {
-    opacity: 1;
-    transform: none;
-}
-
-/* the cards from card.js (the light mode question and "nothing opened?"): small rounded windows in the
-   site's own style, the question in the big-word font and the rest in the terminal font */
-.prompt-card {
-    position: fixed;
-    /* over the page and its popups, under the preloader, the curtain and the custom cursor (the layers in :root) */
-    z-index: var(--z-toast);
-    padding: 1rem 1rem 1rem 1.125rem;
-    border: var(--line-width, 0.0625rem) solid var(--foreground);
-    border-radius: 1.25rem;
-    background: var(--surface, var(--background));
-    color: var(--foreground);
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
-    font: 400 max(11px, 0.8125rem) / 1.5 var(--font-mono);
-    opacity: 0;
-    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
-    pointer-events: none;
-}
-
-/* the light mode question: under the toggle (theme.js places it), sliding down a little as it shows */
-.prompt-card-theme {
-    width: min(21rem, calc(100vw - 1.5rem));
-    transform: translateY(-0.375rem);
-}
-
-/* "nothing opened?": bottom right, sliding up a little as it shows */
-.prompt-card-mail {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: min(20rem, calc(100vw - 1.5rem));
-    transform: translateY(0.5rem);
-}
-
-/* shown */
-.prompt-card.is-shown {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-}
-
-/* the question, in the same font as the site's titles */
-.prompt-card strong {
-    display: block;
-    margin-bottom: 0.375rem;
-    font: 800 1.125rem / 1.15 var(--font-display);
-}
-
-/* the answers, side by side under the text, the suggested one (filled) on the right */
-.prompt-card-answers {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.375rem;
-    margin-top: 0.875rem;
-}
-
-/* a softer shadow on the light theme, black looks heavy there */
-:root[data-theme="light"] .prompt-card {
-    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
-}
-
-/* no turning icons or sliding cards for people who asked for less motion */
-@media (prefers-reduced-motion: reduce) {
-    .theme-icon,
-    .prompt-card {
-        transition: none;
+    .profile .photo {
+        flex: 0 0 40%;
     }
 
-    /* nothing loops or slides */
-    .marquee span,
-    .caret {
-        animation: none;
-    }
-
-    .panel {
-        animation: none;
-    }
-
-    :is(.link-row, .icon-link)::after,
     .profile-card {
-        transition: none;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top: 0;
+        border-left: var(--line);
     }
 
-    /* the arrows in the buttons stay where they are */
-    :is(a, button):is(:hover, :focus-visible) .go-arrow {
-        transform: none;
+    .links .link-text {
+        display: block;
     }
-}
 
-/* a full-height line between the nav's buttons and the theme toggle, like the lines between the
-   nav's boxes, so the toggle sits in a little box of its own and reads as a setting, not a page.
-   only there when the toggle is (firstPaint.js adds can-theme) */
-.theme-divider {
-    display: none;
-}
+    .links .link-row {
+        min-height: 4.25rem;
+        padding-block: 0.6rem;
+    }
 
-/* it runs from the top of the nav to the bottom (through the box's padding), with as much room on
-   each side as the toggle has to the nav's right edge */
-:root.can-theme .nav-tabs .theme-divider {
-    display: block;
-    align-self: stretch;
-    flex: none;
-    /* drawn as a border, like every other line in the nav: browsers round borders to whole screen pixels,
-       so on big and sharp screens it stays exactly as thin as the lines around it */
-    width: 0;
-    border-left: var(--line-width, 0.0625rem) solid var(--line-color, var(--foreground));
-    margin: calc(-1 * 0.5rem) 0.25rem;
-}
-
-/* phones: the nav box is a little tighter */
-@media (max-width: 760px) {
-    :root.can-theme .nav-tabs .theme-divider {
-        margin-inline: 0.125rem;
+    .footer {
+        --sign: min(3.25rem, 14vw - 1.2rem);
+        padding-block: 0.75rem;
     }
 }

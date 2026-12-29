@@ -1,51 +1,125 @@
-/*controls the curtain between the pages of this site*/
+/*the squares that cover the page when you go to another one, with the ds logo in the middle*/
 const pageTransition = document.querySelector("#page-transition");
+const coverContext = pageTransition.getContext("2d");
 const htmlElement = document.documentElement;
 const storageKey = "pageTransition";
-const coverTime = 550;
+const coverTime = 620;
+const uncoverTime = 900;
 const maximumWaitTime = 600;
+const pixelSize = 16;
+const pixelNoise = 0.2;
 
+const pixelSheet = document.createElement("canvas");
+const pixelContext = pixelSheet.getContext("2d");
+let pixelMoments = [];
+let pixelLogo = [];
+
+let coverLoop = null;
 let isLeaving = false;
+let tellPageShown = null;
+const pageShown = new Promise(function (resolve) { tellPageShown = resolve; });
 
-// covers the page with the curtain, then goes to the next page (?via=curtain tells it to skip the preloader)
+// makes the canvas as sharp as the screen
+function sizeCover() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.round(window.innerWidth * ratio), height = Math.round(window.innerHeight * ratio);
+    if (pageTransition.width !== width || pageTransition.height !== height) {
+        pageTransition.width = width;
+        pageTransition.height = height;
+    }
+    return { width: width, height: height };
+}
+
+// one moment of the squares, from the bottom up
+function drawPixels(amount, isLeavingPage, ink, light) {
+    const size = sizeCover();
+    const columns = Math.ceil(window.innerWidth / pixelSize), rows = Math.ceil(window.innerHeight / pixelSize);
+    if (pixelSheet.width !== columns || pixelSheet.height !== rows || !pixelMoments.length) {
+        pixelSheet.width = columns;
+        pixelSheet.height = rows;
+        pixelLogo = logoSquares(columns, rows);
+        pixelMoments = Array.from({ length: columns * rows }, function (nothing, index) {
+            const height = 1 - Math.floor(index / columns) / Math.max(rows - 1, 1);
+            return height * (1 - pixelNoise) + Math.random() * pixelNoise;
+        });
+    }
+    const moment = easeInOut(amount);
+    const picture = pixelContext.createImageData(columns, rows);
+    function isCovered(index) {
+        return (moment >= 1 || pixelMoments[index] < moment) === isLeavingPage;
+    }
+    for (let index = 0; index < pixelMoments.length; index++) {
+        if (isCovered(index)) picture.data.set(ink, index * 4);
+    }
+    pixelContext.putImageData(picture, 0, 0);
+
+    coverContext.globalAlpha = 1;
+    coverContext.clearRect(0, 0, size.width, size.height);
+    coverContext.imageSmoothingEnabled = false;
+    coverContext.drawImage(pixelSheet, 0, 0, size.width, size.height);
+
+    const cellWidth = size.width / columns, cellHeight = size.height / rows;
+    coverContext.fillStyle = light;
+    pixelLogo.forEach(function (square) {
+        if (!isCovered(square.row * columns + square.column)) return;
+        const gap = (1 - square.side) / 2;
+        coverContext.fillRect((square.column + gap) * cellWidth, (square.row + gap) * cellHeight, square.side * cellWidth, square.side * cellHeight);
+    });
+}
+
+// a colour from the stylesheet as four numbers
+function pixelColor(name) {
+    const spot = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    spot.fillStyle = coverColor(name);
+    spot.fillRect(0, 0, 1, 1);
+    return spot.getImageData(0, 0, 1, 1).data;
+}
+
+// a colour from the stylesheet
+function coverColor(name) {
+    return getComputedStyle(htmlElement).getPropertyValue(name).trim();
+}
+
+// plays one cover at a time
+function playCover(time, draw, done) {
+    if (coverLoop) coverLoop.stop();
+    coverLoop = playFor(time, draw, done);
+}
+
+// takes the cover away
+function uncoverPage(draw) {
+    draw(0);
+    pageTransition.classList.add("is-covering");
+    htmlElement.classList.remove("is-arriving", "is-loading");
+    playCover(uncoverTime, draw, function () { pageTransition.classList.remove("is-covering"); });
+    setTimeout(showPage, uncoverTime * 0.35);
+}
+
+// tells the other scripts that the page can be seen
+function showPage() {
+    htmlElement.classList.remove("is-covered");
+    tellPageShown();
+}
+
+// covers the page, then opens the next one
 function goToPage(url) {
     if (isLeaving) return;
     isLeaving = true;
-
     try {
         sessionStorage.setItem(storageKey, "true");
     } catch (error) { }
 
-    // the next page reads ?via=curtain, so it knows to skip the preloader even when storage is kept apart (pages opened from files)
     const nextUrl = new URL(url);
     nextUrl.searchParams.set("via", "curtain");
-
+    const ink = pixelColor("--cover"), light = coverColor("--foreground");
+    drawPixels(0, true, ink, light);
     pageTransition.classList.add("is-covering");
-    setTimeout(function () {
+    playCover(coverTime, function (amount) { drawPixels(amount, true, ink, light); }, function () {
         window.location.href = nextUrl.href;
-    }, coverTime);
+    });
 }
 
-// the new page starts covered, this slides the curtain up and away
-function revealPage() {
-    if (!htmlElement.classList.contains("is-arriving")) return;
-
-    try {
-        sessionStorage.removeItem(storageKey);
-    } catch (error) { }
-
-    // same position as the arriving state, so nothing jumps
-    pageTransition.classList.add("is-covering");
-    htmlElement.classList.remove("is-arriving");
-    pageTransition.getBoundingClientRect();
-
-    pageTransition.classList.replace("is-covering", "is-exiting");
-    setTimeout(function () {
-        pageTransition.classList.remove("is-exiting");
-    }, coverTime);
-}
-
-/* clicks on links to another page of this site go through the curtain (new tabs, mail and other sites do not) */
+// only links to another page of this site
 document.addEventListener("click", function (e) {
     const link = e.target.closest("a[href]");
     if (!link || e.defaultPrevented || e.button !== 0) return;
@@ -60,18 +134,32 @@ document.addEventListener("click", function (e) {
     goToPage(url.href);
 });
 
-/* coming back with the back button: make sure the curtain is not stuck */
+// back button: the page must not still be covered
 window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
     isLeaving = false;
-    pageTransition.classList.remove("is-covering", "is-exiting");
+    if (coverLoop) coverLoop.stop();
+    pageTransition.classList.remove("is-covering");
     try {
         sessionStorage.removeItem(storageKey);
     } catch (error) { }
 });
 
-/* arriving through the curtain: lift it once the fonts are ready (or after a short wait) */
+// coming from another page: open once the fonts are ready
 if (htmlElement.classList.contains("is-arriving")) {
-    document.fonts.ready.then(revealPage);
-    setTimeout(revealPage, maximumWaitTime);
+    try {
+        sessionStorage.removeItem(storageKey);
+    } catch (error) { }
+    const ink = pixelColor("--cover"), light = coverColor("--foreground");
+    drawPixels(0, false, ink, light);
+    let isOpened = false;
+    const open = function () {
+        if (isOpened) return;
+        isOpened = true;
+        uncoverPage(function (amount) { drawPixels(amount, false, ink, light); });
+    };
+    document.fonts.ready.then(open);
+    setTimeout(open, maximumWaitTime);
+} else if (!htmlElement.classList.contains("is-loading")) {
+    showPage();
 }

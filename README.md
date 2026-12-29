@@ -6,12 +6,7 @@
 
 <p align="center">
   <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img src="assets/link-site-light.svg" alt="links" height="40"></picture></a>
-  <a href="https://contact.errornoslash.be/shell.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-shell-dark.svg"><img src="assets/link-shell-light.svg" alt="shell" height="40"></picture></a>
   <a href="https://hello.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-website-dark.svg"><img src="assets/link-website-light.svg" alt="website" height="40"></picture></a>
-</p>
-
-<p align="center">
-  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/terminal-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/terminal-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg"><img src="assets/terminal-light.svg" alt="The site's shell: help, ls, open github, whoami and open 6" width="100%"></picture>
 </p>
 
 ---
@@ -19,7 +14,7 @@
 ## ✳︎ Pages
 
 <p align="center">
-  <a href="https://contact.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-links-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-links-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-links-dark.svg"><img src="assets/page-links-light.svg" alt="links: the title, the portrait and six link rows" width="50%"></picture></a><a href="https://contact.errornoslash.be/shell.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-shell-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-shell-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-shell-dark.svg"><img src="assets/page-shell-light.svg" alt="shell: the same links, browsed by typing" width="50%"></picture></a><br><a href="https://contact.errornoslash.be/noscript.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-noscript-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-noscript-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-noscript-dark.svg"><img src="assets/page-noscript-light.svg" alt="noscript: one window, every link, no javascript" width="50%"></picture></a><a href="https://contact.errornoslash.be/404.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-404-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-404-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-404-dark.svg"><img src="assets/page-404-light.svg" alt="404: the path you typed, and every link" width="50%"></picture></a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-links-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-links-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-links-dark.svg"><img src="assets/page-links-light.svg" alt="links: the title, the portrait and six link rows" width="50%"></picture></a><br><a href="https://contact.errornoslash.be/noscript.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-noscript-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-noscript-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-noscript-dark.svg"><img src="assets/page-noscript-light.svg" alt="noscript: one window, every link, no javascript" width="50%"></picture></a><a href="https://contact.errornoslash.be/404.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-404-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-404-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-404-dark.svg"><img src="assets/page-404-light.svg" alt="404: the path you typed, and every link" width="50%"></picture></a>
 </p>
 
 ## ✳︎ How it works
@@ -57,47 +52,32 @@
 
 ### Look
 
-- **Brutalist grid** — the whole page is one sheet of bordered rows
-- **Huge title** — letters spread across the row, with two sliced echoes on top
-- **Two fonts, two colours** — Outfit and Space Mono, black and white
-- **Light and dark** — follows the system theme
+- **One screen** — a sheet of bordered rows in a thin frame, the same look as the portfolio
+- **Huge title** — built from thousands of squares that fly in and make room for the mouse
+- **Two fonts, two colours** — Archivo and Sometype Mono, black and white
+- **Dark and light** — dark is the default, the toggle remembers your choice
 
 ### Moving around
 
-- **Link rows** fill with a circle when you point at them
-- **Possessed portrait** — moving over the photo turns it into flickering terminal symbols
-- **Name card** lifts with a hard shadow, a spotlight follows the pointer and the asterisk spins
-- **Custom cursor** — a dot with a gliding ring that inverts on light and dark parts; over a link it becomes a filled disc
-- **Panels** — `who?` and `links?` dim the page and open a panel (close with the button, `Esc` or a click outside)
-- **Curtain** wipes up between the link page and the shell
-- **Preloader** in terminal style, with a progress bar — shown once per browser, return visits skip it
+- **Preloader** — a grid of tiles that fill in with a big percentage over it (once per browser)
+- **Page transition** — small squares cover the page, with the ds logo in the middle
+- **Link rows** fill from the edge the mouse crosses, and the badge in the button grows
+- **Buttons** — a circle opens where the mouse comes in and inverts the button
+- **Custom cursor** — an inverting dot that opens into a circle over links
+- **LED ticker** — a line of text scrolls by on a board of small squares
+- **Liquid portrait** — the mouse drags through its pixels
+- **Signature** in the footer that writes itself
 - **Tab title** types and deletes small commands, like a shell prompt
-
-### The shell
-
-| command         | does                                         |
-| --------------- | -------------------------------------------- |
-| `help`          | shows every command                          |
-| `ls`            | lists the links (click or tap one to open)   |
-| `open <n/name>` | opens a link, e.g. `open 2` or `open github` |
-| `whoami`        | who runs this page                           |
-| `home`          | back to the link page                        |
-| `clear`         | clears the screen                            |
-
-### Phones
-
-- **Fully responsive** — the layout adapts from small phones to wide screens
-- **Menu pill** opens a terminal-style menu with the shell and the links as an icon row
-- **Rotate notice** — a phone turned sideways gets a "turn your phone upright" screen (pure CSS)
-- **No custom cursor** on touch screens
 
 ### Extras
 
-- **No JavaScript?** Visitors are sent to `noscript.html`, a single terminal window that keeps every link working
-- **Verified on Mastodon** — the Mastodon links carry `rel="me"`, so the profile shows this page with a check mark
-- **404 page** — a missing address gets a terminal window with the path that was typed, `no such file or directory` and every link
-- **Link preview** — Open Graph and Twitter tags with a 1200×630 image, so shared links show a card
-- **Footer year** updates itself
+- **Fully responsive** — from small phones, also held sideways, to 4k screens
+- **The same on Windows** — scrollbars, high contrast and "animation effects off" do not change the site
+- **No JavaScript?** Visitors are sent to `noscript.html`, which keeps every link working
+- **404 page** — shows the path that was typed and every link
+- **mail.html** — for visitors without a mail app
+- **Verified on Mastodon** — the Mastodon links carry `rel="me"`
+- **Link preview** — Open Graph and Twitter tags with a 1200×630 image
 
 </details>
 
@@ -136,19 +116,19 @@ Served with GitHub Pages on a subdomain:
 
 | to change           | edit                                                                                               |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
-| the links           | `scripts/links.js` **and** the links in `index.html`, `shell.html`, `noscript.html` and `404.html` |
+| the links           | the `.link-row` links in `index.html`, `noscript.html` and `404.html` |
 | the mail address    | the links above, and `mail.html`                                                                   |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                         |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide)  |
-| the link preview    | the Open Graph tags in the `<head>` of both pages, and `images/og-image.png` (1200×630)            |
+| the link preview    | the Open Graph tags in the `<head>` of `index.html`, and `images/og-image.png` (1200×630)            |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                 |
 
 The main colours, the same on every site (`:root` in `styles/style.css`, the light theme under `:root[data-theme="light"]`):
 
 ```css
 :root {
-    --background: #040507;   /* light: #e4e4e4 */
-    --foreground: #ececec;   /* light: #1a1a1a */
+    --background: #040507;   /* light: #fafafa */
+    --foreground: #ececec;   /* light: #0c0d0f */
     --line-color: #8a8a8a;   /* light: #6f6f6f */
 }
 ```
@@ -163,46 +143,38 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 ```
 .
 ├── index.html          # the link page
-├── shell.html          # the terminal, on its own page
 ├── noscript.html       # shown when JavaScript is turned off
 ├── 404.html            # shown by GitHub Pages for a missing address
-├── mail.html           # for visitors without a mail app: the address and a few open-source mail apps
+├── mail.html           # for visitors without a mail app
 ├── CNAME               # custom domain for GitHub Pages
 ├── favicon.ico         # tab icon (16, 32, 48)
-├── assets/
-│   ├── build.py        # this README's SVGs (python3 assets/build.py), its fonts in src/
-│   └── *.svg           # the banner, the cards and the buttons of this README
-├── fonts/              # Outfit and Space Mono, served from this site (SIL OFL, licences next to them)
-├── images/
-│   ├── pfp-*.webp      # profile picture, 480 and 1020 px wide (the browser picks)
-│   ├── favicon.svg     # tab icon (dot-matrix DS)
-│   ├── apple-touch-icon.png
-│   └── og-image.png    # link preview image (1200×630)
+├── assets/             # this README's SVGs, made by build.py
+├── fonts/              # Archivo and Sometype Mono (SIL OFL, licences next to them)
+├── images/             # profile picture, icons and the link preview image
 ├── styles/
 │   ├── normalize.css
-│   ├── window.css      # the single window of noscript.html, 404.html and mail.html (same as the portfolio)
-│   ├── mail.css        # the mail apps on mail.html
 │   └── style.css       # fonts, colours, layout, transitions
 └── scripts/
-    ├── firstPaint.js     # runs first: https, preloader or curtain, saved theme
-    ├── preloader.js      # preloader with progress bar
-    ├── pageTransition.js # curtain wipe between index.html and shell.html
-    ├── cursor.js         # custom cursor
-    ├── getYear.js        # dynamic footer year
-    ├── tabTitle.js       # typing and deleting text in the browser tab
-    ├── title.js          # spreads the big title letters
-    ├── marquee.js        # endless scrolling text
-    ├── popup.js          # opens and closes the panels (the same file on all three sites)
-    ├── panels.js         # fills the who? and links? panels
-    ├── cardSpotlight.js  # spotlight on the profile card
-    ├── pictureSymbols.js # the possessed portrait
-    ├── links.js          # every link, and the helpers that show them, for the shell and the links panel
-    ├── terminal.js       # the terminal on shell.html
-    ├── theme.js          # the light / dark toggle and its warning
-    ├── card.js           # the small cards: the light mode question and "nothing opened?" (shared)
-    ├── copy.js           # copy buttons, <button data-copy="..."> (shared)
-    ├── mailHint.js       # offers mail.html when a mail link opens nothing
-    └── notFound.js       # shows the missing address on 404.html
+    ├── copies/             # the portrait as text, only for opening from a folder
+    ├── helpers.js         # small tools the other scripts share
+    ├── firstPaint.js      # runs first: https, preloader or transition, saved theme
+    ├── pageTransition.js  # the squares that cover the page between two pages
+    ├── preloader.js       # the tiles and the loading count
+    ├── driftTitle.js      # the title made of squares
+    ├── ledTicker.js       # the led board with scrolling text
+    ├── cursor.js          # custom cursor
+    ├── radialReveal.js    # the circle in the buttons
+    ├── directionHover.js  # the link rows and the rolling text links
+    ├── arrowReveal.js     # the badge that grows over the go buttons
+    ├── pixelDistortion.js # the liquid portrait
+    ├── signature.js       # the signature in the footer
+    ├── tabTitle.js        # typing and deleting text in the browser tab
+    ├── theme.js           # the light / dark toggle and its question
+    ├── card.js            # the small cards
+    ├── copy.js            # copy buttons
+    ├── mailHint.js        # offers mail.html when a mail link opens nothing
+    ├── getYear.js         # footer year
+    └── notFound.js        # shows the missing address on 404.html
 ```
 
 </details>
@@ -212,7 +184,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 
 <br>
 
-Icons are from [Phosphor Icons](https://phosphoricons.com). Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
+Icons are from [Phosphor Icons](https://phosphoricons.com). Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The preloader tiles, the page transition, the button hovers, the title, the led ticker, the liquid portrait (originally DistortedPixels by akella, MIT) and the signature are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
 
 </details>
 
@@ -221,7 +193,7 @@ Icons are from [Phosphor Icons](https://phosphoricons.com). Fonts: [Outfit](http
 
 <br>
 
-No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The site's fonts (Outfit and Space Mono) are embedded in each one, only the letters they need.
+No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The fonts of the previous design (Outfit and Space Mono) are embedded in each one, only the letters they need.
 
 | piece | what moves |
 | --- | --- |
