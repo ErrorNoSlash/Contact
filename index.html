@@ -59,6 +59,7 @@
     <script src="scripts/tabTitle.js" defer></script>
     <script src="scripts/driftTitle.js" defer></script>
     <script src="scripts/ledTicker.js" defer></script>
+    <script src="scripts/localTime.js" defer></script>
     <script src="scripts/arrowReveal.js" defer></script>
     <script src="scripts/radialReveal.js" defer></script>
     <script src="scripts/directionHover.js" defer></script>
@@ -108,6 +109,12 @@
         <div class="row lead is-short">
             <div class="lead-text">
                 <p>Studying &amp; writing code, reachable through six doors.</p>
+            </div>
+            <!-- my local time -->
+            <div class="my-time">
+                <b id="local-time">--:--</b>
+                <p><span id="local-part"></span><span id="local-ahead"></span><span>reply within 24h</span></p>
+                <div class="my-day" id="local-day" aria-hidden="true"></div>
             </div>
         </div>
 

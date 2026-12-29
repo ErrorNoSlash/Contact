@@ -64,6 +64,7 @@
 - **Link rows** fill from the edge the mouse crosses, and the badge in the button grows
 - **Buttons** — a circle opens where the mouse comes in and inverts the button
 - **Custom cursor** — an inverting dot that opens into a circle over links
+- **My time** — a clock for Belgium, how far it is from yours, and a square for every hour of the day
 - **LED ticker** — a line of text scrolls by on a board of small squares
 - **Liquid portrait** — the mouse drags through its pixels
 - **Signature** in the footer that writes itself
@@ -71,7 +72,7 @@
 
 ### Extras
 
-- **Fully responsive** — from small phones, also held sideways, to 4k screens
+- **Always one screen** — nothing scrolls, from small phones, also held sideways, to 4k screens
 - **The same on Windows** — scrollbars, high contrast and "animation effects off" do not change the site
 - **No JavaScript?** Visitors are sent to `noscript.html`, which keeps every link working
 - **404 page** — shows the path that was typed and every link
@@ -162,6 +163,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── preloader.js       # the tiles and the loading count
     ├── driftTitle.js      # the title made of squares
     ├── ledTicker.js       # the led board with scrolling text
+    ├── localTime.js       # my local time and how far it is from yours
     ├── cursor.js          # custom cursor
     ├── radialReveal.js    # the circle in the buttons
     ├── directionHover.js  # the link rows and the rolling text links
