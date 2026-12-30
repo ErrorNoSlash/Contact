@@ -174,7 +174,8 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── theme.js           # the light / dark toggle and its question
     ├── themeReveal.js     # the circle of new colours
     ├── card.js            # the small cards
-    ├── smoothScroll.js     # the mouse wheel glides (shared)
+    ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
+    ├── smoothScroll.js     # its settings (shared)
     ├── qrCode.js          # the button that turns into a qr code of this page (shared with the mc site)
     ├── copy.js            # copy buttons
     ├── mailHint.js        # offers mail.html when a mail link opens nothing
