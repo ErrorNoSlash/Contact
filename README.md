@@ -20,7 +20,7 @@
 ## ✳︎ How it works
 
 <p align="center">
-  <a href="https://contact.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/how-it-works-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="How it works: one list of links, the look of the portfolio, the shell and GitHub Pages" width="100%"></picture></a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/how-it-works-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="How it works: six links, the look of the portfolio, one screen and GitHub Pages" width="100%"></picture></a>
 </p>
 
 ## ✳︎ links.txt
@@ -55,12 +55,12 @@
 - **One screen** — a sheet of bordered rows in a thin frame, the same look as the portfolio
 - **Huge title** — built from thousands of squares that fly in and make room for the mouse
 - **Two fonts, two colours** — Archivo and Sometype Mono, black and white
-- **Dark and light** — dark is the default, the toggle remembers your choice
+- **Dark and light** — dark is the default, the toggle remembers your choice and turns from a sun into a moon
 
 ### Moving around
 
 - **Preloader** — a grid of tiles that fill in with a big percentage over it (once per browser)
-- **Page transition** — small squares cover the page, with the ds logo in the middle
+- **Page transition** — small squares cover the page, with the ds logo in the middle; the next page already loads when you point at a link
 - **Link rows** fill from the edge the mouse crosses, and the badge in the button grows
 - **Buttons** — a circle opens where the mouse comes in and inverts the button
 - **Custom cursor** — an inverting dot that opens into a circle over links
@@ -172,6 +172,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── signature.js       # the signature in the footer
     ├── tabTitle.js        # typing and deleting text in the browser tab
     ├── theme.js           # the light / dark toggle and its question
+    ├── themeReveal.js     # the circle of new colours
     ├── card.js            # the small cards
     ├── copy.js            # copy buttons
     ├── mailHint.js        # offers mail.html when a mail link opens nothing
@@ -199,7 +200,7 @@ No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoS
 
 | piece | what moves |
 | --- | --- |
-| **banner** | the DS blocks pop in and flicker, the prompt types the site shell's own commands, the title glitches, the marquee scrolls over graph paper |
+| **banner** | the DS blocks pop in and flicker, the prompt types small commands, the title glitches, the marquee scrolls over graph paper |
 | **terminal** | types five commands and prints their output, then starts over |
 | **the rest** | the motd, the cards, `how-it-works.md`, `links.txt` and the buttons rise in once, the cursors blink |
 

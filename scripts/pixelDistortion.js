@@ -91,6 +91,7 @@ function addDistortion(frame) {
 
     // opened from a folder the browser only accepts a copy in a script
     function loadCopy() {
+        if (!frame.dataset.distort) return useCopy(particlePicture);
         const script = document.createElement("script");
         script.src = frame.dataset.distort;
         script.addEventListener("load", function () {

@@ -1815,7 +1815,7 @@ main {
     }
 }
 
-/* PHONES: only at the end of the page the box closes, with room under it for the arrows or the pill of the phone */
+/* PHONES: the box closes at the end of the page, with room for the pill of the phone */
 @media (max-width: 760px) {
     :root {
         --frame-bottom: max(1.625rem, env(safe-area-inset-bottom) + 0.125rem);

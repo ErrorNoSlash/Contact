@@ -14,13 +14,13 @@ and their licences).
 # ---------------------------------------------------------------- this README's words
 SITE = dict(
     label="Contact - every way to reach Dias Stas, at contact.errornoslash.be",
-    # the banner: the prompt types and deletes the shell's own commands
+    # the banner: the prompt types and deletes small commands
     prompt="dias@contact:~$ ",
-    commands=["ls", "open github", "whoami", "open 6", "help"],
-    commands_m=["ls", "open github", "whoami", "help"],
+    commands=["ls", "whoami", "date", "cat links.txt"],
+    commands_m=["ls", "whoami", "date"],
     title="CONTACT",
-    sub=["every way to reach me · contact.errornoslash.be", "html · css · javascript · a small shell"],
-    sub_m=["every way to reach me", "a link page + a shell"],
+    sub=["every way to reach me · contact.errornoslash.be", "html · css · javascript · one screen"],
+    sub_m=["every way to reach me", "one screen, six links"],
     marquee="STUDYING & WRITING CODE * ",
     motd="Studying & writing code, reachable through six doors.",
     motd_m=["Studying & writing", "code, reachable", "through six doors."],
@@ -55,21 +55,20 @@ SITE = dict(
     page_dir="~/contact",
     pages=[
         ("01", "links", "contact.errornoslash.be", "the title, the portrait and six link rows", "index.html"),
-        ("02", "shell", "contact.errornoslash.be/shell.html", "the same links, browsed by typing", "shell.html"),
-        ("03", "noscript", "contact.errornoslash.be/noscript.html", "one window, every link, no javascript", "noscript.html"),
-        ("04", "404", "contact.errornoslash.be/nope", "the path you typed, and every link", "404.html"),
+        ("02", "noscript", "contact.errornoslash.be/noscript.html", "one window, every link, no javascript", "noscript.html"),
+        ("03", "404", "contact.errornoslash.be/nope", "the path you typed, and every link", "404.html"),
     ],
     # the two windows under the cards
     windows={
         "how-it-works": dict(
             title="dias@contact: ~/contact", title_m="~/contact", keychars=13, keychars_m=8,
-            label="How it works: one list of links, the look of the portfolio, the shell and GitHub Pages",
-            rows=[("$", "cat how-it-works.md"), ("#", "# six doors, one list of links"),
-                  ("kv", ("links", "scripts/links.js · the shell and the panel")), ("kv", ("look", "the portfolio's grid · two fonts")),
-                  ("kv", ("shell", "help · ls · open · whoami · home · clear")), ("kv", ("hosted", "github pages · contact.errornoslash.be")),
+            label="How it works: six links, the look of the portfolio, one screen and GitHub Pages",
+            rows=[("$", "cat how-it-works.md"), ("#", "# six doors, one screen"),
+                  ("kv", ("links", "six rows in index.html")), ("kv", ("look", "like the portfolio · two fonts")),
+                  ("kv", ("screen", "nothing scrolls · phone to 4k")), ("kv", ("hosted", "github pages · contact.errornoslash.be")),
                   ("$link", "open contact.errornoslash.be ↗")],
-            rows_m=[("$", "cat how-it-works.md"), ("#", "# six doors, one list"), ("kv", ("links", "scripts/links.js")),
-                    ("kv", ("look", "like the portfolio")), ("kv", ("shell", "help, ls, open")), ("kv", ("hosted", "github pages")),
+            rows_m=[("$", "cat how-it-works.md"), ("#", "# six doors, one screen"), ("kv", ("links", "in index.html")),
+                    ("kv", ("look", "like the portfolio")), ("kv", ("screen", "nothing scrolls")), ("kv", ("hosted", "github pages")),
                     ("$link", "open contact.errornoslash.be ↗")],
         ),
         "links-txt": dict(
@@ -84,7 +83,7 @@ SITE = dict(
         ),
     },
     # the buttons under the motd (the first one is filled)
-    links=[("site", "links ↗"), ("shell", "shell ↗"), ("website", "website ↗")],
+    links=[("site", "links ↗"), ("website", "website ↗")],
 )
 
 # ---------------------------------------------------------------- the engine
