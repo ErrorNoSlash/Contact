@@ -182,7 +182,6 @@ h1 {
     align-items: center;
     justify-content: space-between;
     padding: 0.875rem 1rem;
-    border-bottom: var(--line);
 
     &::after {
         content: "";
@@ -297,7 +296,6 @@ h1 {
     display: grid;
     place-items: center;
     padding: 0 max(var(--gutter) - 0.25rem, 1rem);
-    border-right: var(--line);
     font-weight: 900;
     font-stretch: 125%;
     font-size: 1.375rem;
@@ -338,7 +336,6 @@ h1 {
     align-items: center;
     gap: 0.4rem;
     padding: 0 0.7rem;
-    border-left: var(--line);
     font: 700 0.9375rem/1 var(--font-mono);
 }
 
@@ -694,7 +691,6 @@ h1 {
         display: inline-block;
         margin-left: 1rem;
         padding: 0.6rem 0 0;
-        border-bottom: 1px solid;
         font-weight: 700;
     }
 }
@@ -931,8 +927,7 @@ body {
 .sheet {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
+    height: 100svh;
 }
 
 main {
@@ -1012,10 +1007,6 @@ main {
         .lead-text p {
             font-size: clamp(1.375rem, min(2.5vw, 4.2svh), 3.5rem);
         }
-    }
-
-    & > * + * {
-        border-left: var(--line);
     }
 }
 
@@ -1152,7 +1143,6 @@ main {
 .profile-card {
     flex: none;
     padding: clamp(0.5rem, 1.2svh, 1rem) var(--gutter) clamp(0.6rem, 1.4svh, 1.1rem);
-    border-top: var(--line);
 
     & small {
         display: block;
@@ -1448,8 +1438,6 @@ main {
         flex: 1;
         flex-direction: column;
         justify-content: center;
-        border-top: 0;
-        border-left: var(--line);
     }
 
     .links {
@@ -1489,7 +1477,7 @@ main {
 
     .footer {
         --sign: clamp(1.25rem, 2.9svh, 1.5rem);
-        padding-block: clamp(0.3rem, 1.2svh, 0.75rem) clamp(0.5rem, 2.4svh, 1.375rem);
+        padding-block: clamp(0.3rem, 1.2svh, 0.75rem);
     }
 }
 
@@ -1776,6 +1764,6 @@ main {
 /* PHONES: the box ends earlier, the arrows or the pill of the phone go under it */
 @media (max-width: 760px) {
     :root {
-        --frame-bottom: max(1.75rem, env(safe-area-inset-bottom) + 0.5rem);
+        --frame-bottom: max(2.5rem, env(safe-area-inset-bottom) + 1.25rem);
     }
 }
