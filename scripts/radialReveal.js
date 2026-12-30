@@ -1,5 +1,5 @@
 /*a circle opens in a button where the mouse comes in*/
-const revealTargets = ".button:not(.direct-mail .button), .pill, .nav-tabs a, .theme-toggle";
+const revealTargets = ".button, .pill, .nav-tabs a, .theme-toggle";
 const revealTime = 450;
 
 // puts the circle under the mouse and works out its size

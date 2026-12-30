@@ -1090,21 +1090,6 @@ main {
     }
 }
 
-/* copy and open mail fill from the edge the mouse crosses, like the link rows */
-.direct-mail .button::after {
-    inset: 0;
-    clip-path: none;
-    transform: scaleY(0);
-    transform-origin: var(--edge, top);
-    transition: transform 340ms var(--fill-ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .direct-mail .button:hover::after {
-        transform: none;
-    }
-}
-
 /* MY TIME: the light block with a cut corner, a square for every hour of the day */
 .my-time {
     --cut: clamp(1.25rem, 3svh, 2rem);

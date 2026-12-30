@@ -1,4 +1,4 @@
-/*text links roll, link rows and the mail buttons fill from the side the mouse comes in*/
+/*text links roll and link rows fill from the side the mouse comes in*/
 document.querySelectorAll(".nav-logo, .footer-foot a").forEach(function (link) {
     const view = document.createElement("span");
     const label = document.createElement("span");
@@ -13,7 +13,7 @@ document.querySelectorAll(".nav-logo, .footer-foot a").forEach(function (link) {
     });
 });
 
-document.querySelectorAll(".link-row, .direct-mail .button").forEach(function (row) {
+document.querySelectorAll(".link-row").forEach(function (row) {
     ["pointerenter", "pointerleave"].forEach(function (type) {
         row.addEventListener(type, function (e) {
             const box = row.getBoundingClientRect();
