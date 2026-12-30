@@ -811,6 +811,12 @@ h1 {
     }
 }
 
+/* the mail card stands in the corner, the light mode card is placed by theme.js */
+.prompt-card-mail {
+    right: calc(var(--frame) + 1rem);
+    bottom: calc(var(--frame-bottom) + 1rem);
+}
+
 .prompt-card-answers {
     display: flex;
     flex-wrap: wrap;
