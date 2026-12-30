@@ -156,7 +156,7 @@ h1 {
         box-shadow 140ms var(--ease-out);
 }
 
-:is(.button, .pill, .nav-tabs a, .theme-toggle)::after {
+:is(.button, .pill, .nav-tabs a, .theme-toggle, .qr-button, .qr-close)::after {
     content: "";
     position: absolute;
     inset: -1px;
@@ -1202,6 +1202,7 @@ main {
 .qr-button {
     position: relative;
     flex: none;
+    overflow: hidden;
     width: clamp(2.75rem, 6.4svh, 4.25rem);
     padding: 0.55rem;
     border: var(--thick);
@@ -1218,15 +1219,18 @@ main {
     }
 }
 
-/* THE QR CODE: a light circle grows out of the button, the code is always dark on light so every phone can read it (qrCode.js) */
+/* THE QR CODE: a light circle grows out of the button, the code stays dark on a light square so every phone can read it (qrCode.js) */
 .qr-screen {
     position: fixed;
     inset: 0;
     z-index: 1100;
-    background: #ececec;
-    color: #0c0d0f;
+    --qr-paper: #cfcfcf;
+    --qr-ink: #040507;
+    background: #1c1c1c;
+    color: #ececec;
     clip-path: circle(0 at var(--qr-at));
-    transition: clip-path 420ms 260ms var(--ease-out);
+    pointer-events: none;
+    transition: clip-path 340ms cubic-bezier(0.6, 0, 0.5, 1);
 
     &[hidden] {
         display: none;
@@ -1234,6 +1238,7 @@ main {
 
     &.is-open {
         clip-path: circle(var(--qr-reach) at var(--qr-at));
+        pointer-events: auto;
         transition: clip-path 620ms var(--ease-out);
     }
 
@@ -1265,6 +1270,8 @@ main {
     }
 
     .qr-close {
+        position: relative;
+        overflow: hidden;
         padding: 0.7rem 1.4rem;
         border: 2px solid;
         background: none;
