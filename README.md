@@ -168,6 +168,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── radialReveal.js    # the circle in the buttons
     ├── directionHover.js  # the link rows and the rolling text links
     ├── arrowReveal.js     # the badge that grows over the go buttons
+    ├── glProgram.js       # builds a webgl program from two shaders
     ├── pixelDistortion.js # the liquid portrait
     ├── signature.js       # the signature in the footer
     ├── tabTitle.js        # typing and deleting text in the browser tab
