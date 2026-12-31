@@ -850,6 +850,30 @@ h1 {
     background: var(--background);
 }
 
+/* the squares, a picture for every moment (pageTransition.js) */
+.page-flip {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+
+    & > div {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+    }
+
+    & canvas {
+        position: absolute;
+        image-rendering: pixelated;
+    }
+
+    & .flip-sheet {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
 @keyframes uncover {
     to {
         visibility: hidden;
