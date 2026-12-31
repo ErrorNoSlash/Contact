@@ -450,20 +450,7 @@ h1 {
         letter-spacing: 0;
         vertical-align: 0.45em;
     }
-}
 
-.reveal-badge {
-    position: absolute;
-    top: var(--reveal-pad);
-    left: var(--reveal-pad);
-    width: var(--reveal-size);
-    height: var(--reveal-size);
-    border-radius: 50%;
-    background: var(--background);
-    transition: transform var(--reveal-time);
-}
-
-.reveal-button {
     .arrow {
         position: absolute;
         top: calc(var(--reveal-pad) + var(--reveal-size) * 0.26);
@@ -490,6 +477,17 @@ h1 {
     &:focus-visible .arrow.arrow {
         transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
     }
+}
+
+.reveal-badge {
+    position: absolute;
+    top: var(--reveal-pad);
+    left: var(--reveal-pad);
+    width: var(--reveal-size);
+    height: var(--reveal-size);
+    border-radius: 50%;
+    background: var(--background);
+    transition: transform var(--reveal-time);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -752,9 +750,9 @@ h1 {
 
 /* 404, mail and noscript: the command and its error */
 .page-log {
-    margin-bottom: 1.25rem;
     font: 400 1rem/1.6 var(--font-mono);
     overflow-wrap: anywhere;
+    margin-bottom: 1rem;
 }
 
 /* the links at the bottom */
@@ -1038,22 +1036,7 @@ main {
 .lead {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
 
-.lead-text {
-    align-self: center;
-    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
-
-    & p:not(.page-log) {
-        font-size: clamp(1.375rem, min(2.3vw, 4svh), 2.75rem);
-        font-weight: 800;
-        line-height: 1.12;
-        letter-spacing: -0.025em;
-        text-wrap: balance;
-    }
-}
-
-.lead {
     &.is-short {
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 
@@ -1061,23 +1044,7 @@ main {
             font-size: clamp(1.375rem, min(2.5vw, 4.2svh), 3.5rem);
         }
     }
-}
 
-.lead-side {
-    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
-}
-
-.page-log {
-    margin-bottom: 1rem;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-}
-
-.lead {
     .direct {
         border-block: 0;
         border-right: 0;
@@ -1094,6 +1061,29 @@ main {
             border-bottom: 0;
         }
     }
+}
+
+.lead-text {
+    align-self: center;
+    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
+
+    & p:not(.page-log) {
+        font-size: clamp(1.375rem, min(2.3vw, 4svh), 2.75rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+}
+
+.lead-side {
+    padding: clamp(0.9rem, 2svh, 2rem) var(--gutter);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
 }
 
 /* MY TIME: the light block with a cut corner, a square for every hour of the day */
@@ -1146,13 +1136,6 @@ main {
     position: relative;
     height: clamp(1.875rem, 3.2svh, 2.875rem);
     overflow: hidden;
-}
-
-.led-track {
-    position: absolute;
-    inset: 0 auto 0 0;
-    will-change: transform;
-    image-rendering: pixelated;
 }
 
 /* CONTENT: the portrait on the left, the links next to it */
@@ -1219,7 +1202,7 @@ main {
     }
 }
 
-/* THE QR CODE: a light circle grows out of the button, the code stays dark on a light square so every phone can read it (qrCode.js) */
+/* QR CODE: a light circle grows out of the button, dark on light so every phone can read it (qrCode.js) */
 .qr-screen {
     position: fixed;
     inset: 0;
@@ -1309,15 +1292,7 @@ main {
             border-bottom: 0;
         }
     }
-}
 
-.link-number {
-    align-self: center;
-    color: var(--muted);
-    font: 400 0.875rem/1 var(--font-mono);
-}
-
-.links {
     .link-text {
         display: flex;
         flex: 1;
@@ -1332,6 +1307,12 @@ main {
         letter-spacing: -0.03em;
         line-height: 1.1;
     }
+}
+
+.link-number {
+    align-self: center;
+    color: var(--muted);
+    font: 400 0.875rem/1 var(--font-mono);
 }
 
 .is-list .link-row {
