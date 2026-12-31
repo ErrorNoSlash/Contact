@@ -882,6 +882,11 @@ h1 {
     inset: 0;
     z-index: 1110;
     overflow: hidden;
+    background: var(--background);
+
+    &.is-leaving {
+        background: none;
+    }
 
     & > div {
         position: absolute;
