@@ -160,6 +160,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── helpers.js         # small tools the other scripts share
     ├── firstPaint.js      # runs first: https, preloader or transition, saved theme
     ├── pageTransition.js  # the squares that cover the page between two pages
+    ├── pageCover.js       # the cover over a page and how it moves (shared)
     ├── loading.js         # how a preloader counts and waits for the page (shared)
     ├── preloader.js       # the tiles
     ├── driftTitle.js      # the title made of squares

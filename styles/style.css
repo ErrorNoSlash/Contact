@@ -57,6 +57,11 @@
     box-sizing: border-box;
 }
 
+/* or a dark page fills the see-through frames of browser add-ons with white */
+:root > * {
+    color-scheme: only light;
+}
+
 /* keeps Windows settings (scrollbars, text size, high contrast) from changing the site */
 html {
     scroll-behavior: smooth;
@@ -1249,7 +1254,7 @@ main {
     }
 }
 
-/* QR CODE: a light circle grows out of the button, dark on light so every phone can read it (qrCode.js) */
+/* QR CODE: a light circle grows out of the button (qrCode.js) */
 .qr-screen {
     position: fixed;
     inset: 0;
@@ -1852,7 +1857,7 @@ main {
     }
 }
 
-/* PHONE ON ITS SIDE: asks to turn it upright, never on a computer or with the keyboard open */
+/* PHONE ON ITS SIDE: asks to turn it upright */
 .rotate-notice {
     display: none;
     position: fixed;
