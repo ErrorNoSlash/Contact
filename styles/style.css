@@ -829,10 +829,6 @@ h1 {
     width: 100%;
     height: 100%;
     visibility: hidden;
-
-    &.is-covering {
-        visibility: visible;
-    }
 }
 
 .is-arriving .page-transition,
@@ -880,14 +876,26 @@ h1 {
     }
 }
 
+/* PRELOADER: tiles that fill in and shrink away (preloader.js) */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    overflow: hidden;
+
+    & > div {
+        position: absolute;
+        background: var(--foreground);
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+}
+
 /* the count of the preloader */
 .cover-number {
     position: fixed;
     inset: 0;
     z-index: 1111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: #fff;
     mix-blend-mode: difference;
     opacity: 0;
@@ -905,6 +913,16 @@ h1 {
         opacity: 1;
         visibility: visible;
         transition: none;
+    }
+
+    /* one for every step, they flip (loading.js) */
+    & > div {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
     }
 
     & i {

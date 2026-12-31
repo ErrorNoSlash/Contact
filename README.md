@@ -160,7 +160,8 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── helpers.js         # small tools the other scripts share
     ├── firstPaint.js      # runs first: https, preloader or transition, saved theme
     ├── pageTransition.js  # the squares that cover the page between two pages
-    ├── preloader.js       # the tiles and the loading count
+    ├── loading.js         # how a preloader counts and waits for the page (shared)
+    ├── preloader.js       # the tiles
     ├── driftTitle.js      # the title made of squares
     ├── ledTicker.js       # the led board with scrolling text
     ├── localTime.js       # my local time and how far it is from yours
