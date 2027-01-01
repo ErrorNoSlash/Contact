@@ -7,9 +7,9 @@
     font-display: swap;
 }
 
-/* its rare signs, only fetched when a page has one */
+/* its rare signs, a family of its own: two files in one make every text slower */
 @font-face {
-    font-family: "Archivo";
+    font-family: "Archivo More";
     src: url("../fonts/archivo-more.woff2") format("woff2");
     font-weight: 400 900;
     font-stretch: 62% 125%;
@@ -31,7 +31,7 @@
     font-display: swap;
 }
 
-/* COLORS: dark by default, .invert is the second tone for every other section */
+/* COLORS: dark by default */
 :root {
     --background: #040507;
     --foreground: #ececec;
@@ -47,7 +47,7 @@
     --frame: clamp(0.625rem, 1.7vw, 1.5rem);
     --frame-bottom: var(--frame);
     --gutter: clamp(1rem, 2.4vw, 2.5rem);
-    --font-text: "Archivo", "Arial", sans-serif;
+    --font-text: "Archivo", "Archivo More", "Arial", sans-serif;
     --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -144,6 +144,8 @@ h1 {
 
 .icon-sprite {
     position: absolute;
+    width: 0;
+    height: 0;
 }
 
 /* ARROWS: turn to the right when you point at their link */
@@ -525,7 +527,7 @@ h1 {
     transform: scale(0.97);
 }
 
-/* ABOUT: the portrait on the left, the story and the lists next to it */
+/* PORTRAIT: the liquid picture (pixelDistortion.js) */
 .photo {
     position: relative;
     flex: 1;
@@ -739,7 +741,7 @@ h1 {
     }
 
     /* a thin line grows under a footer link while you point at it */
-    & a:not(.social) {
+    & a {
         background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
         transition: background-size 260ms var(--ease-out);
 
@@ -750,12 +752,12 @@ h1 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .footer-foot a:not(.social):hover {
+    .footer-foot a:hover {
         background-size: 100% 1px;
     }
 }
 
-/* the title that fills the last screen before it opens */
+/* the moving strip of the led board */
 .led-track {
     position: absolute;
     inset: 0 auto 0 0;
@@ -770,11 +772,11 @@ h1 {
     margin-bottom: 1rem;
 }
 
-/* the links at the bottom */
 [hidden] {
     display: none !important;
 }
 
+/* the links at the bottom */
 .link-name {
     display: block;
     font-size: 1.75rem;
