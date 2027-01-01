@@ -1,0 +1,217 @@
+The texts of the site with their translation. Two lines belong together: first as it stands in the page, then in the other language.
+Changed a text in a page? Change it here too. The deploy warns about a text that is missing here, the page then shows the original.
+
+## settings: the language of the pages in the repo, then the language at the normal address
+en nl
+
+## pages
+turn your phone upright
+draai je telefoon rechtop
+
+[ this site is made for portrait ]
+[ deze site is gemaakt voor staand ]
+
+cd ./this-page
+cd ./deze-pagina
+
+./this-page
+./deze-pagina
+
+&#10035; PAGE NOT FOUND
+&#10035; PAGINA NIET GEVONDEN
+
+Error 404
+Fout 404
+
+This page does not exist. Maybe a typo in the address, or it moved.
+Deze pagina bestaat niet. Misschien een typfout in het adres, of ze is verhuisd.
+
+error: no such file or directory
+error: geen bestand of map
+
+back to contact
+terug naar contact
+
+no mail app?
+geen mail-app?
+
+go
+ga
+
+This page does not exist.
+Deze pagina bestaat niet.
+
+ds/ (home)
+ds/ (begin)
+
+Sections
+Secties
+
+Light mode
+Lichte modus
+
+Dark mode
+Donkere modus
+
+Light mode?
+Lichte modus?
+
+This site is made for dark mode. Light mode is mainly for accessibility.
+Deze site is gemaakt voor donker. Licht is vooral voor toegankelijkheid.
+
+Light
+Licht
+
+Stay dark
+Donker blijven
+
+Signature of Dias Stas, write it again
+Handtekening van Dias Stas, zet hem opnieuw
+
+STUDYING &amp; WRITING CODE
+STUDEERT &amp; SCHRIJFT CODE
+
+Studying &amp; writing code, reachable through six doors.
+Ik studeer &amp; schrijf code, te bereiken via zes deuren.
+
+reply within 24h
+antwoord binnen 24u
+
+Dias Stas — studying &amp; writing code. Website, GitHub, GitLab, Mastodon and mail.
+Dias Stas — studeert &amp; schrijft code. Website, GitHub, GitLab, Mastodon en mail.
+
+Studying &amp; writing code. Website, GitHub, GitLab, Mastodon and mail.
+Studeert &amp; schrijft code. Website, GitHub, GitLab, Mastodon en mail.
+
+en_GB
+nl_BE
+
+Contact in big letters, next to an astronaut on the moon
+Contact in grote letters, naast een astronaut op de maan
+
+Profile picture of Dias Stas
+Profielfoto van Dias Stas
+
+Show a QR code of this page
+Toon een QR-code van deze pagina
+
+QR code
+QR-code
+
+scan me: contact.errornoslash.be
+scan mij: contact.errornoslash.be
+
+close
+sluit
+
+Dias Stas - No mail app?
+Dias Stas - Geen mail-app?
+
+&#10035; NOTHING OPENED?
+&#10035; OPENDE ER NIETS?
+
+No mail app?
+Geen mail-app?
+
+error: no mail app answered
+error: geen mail-app gaf antwoord
+
+Copy my address into the webmail you already use, or install a free, open-source mail app.
+Kopieer mijn adres naar de webmail die je al gebruikt, of installeer een gratis, open-source mail-app.
+
+copy
+kopieer
+
+try again
+opnieuw
+
+Windows, macOS, Linux, Android: by Mozilla, the best known
+Windows, macOS, Linux, Android: van Mozilla, de bekendste
+
+iOS, Android, Windows, macOS, Linux: my address is on Proton too
+iOS, Android, Windows, macOS, Linux: mijn adres zit ook bij Proton
+
+Android: small, fast, privacy-friendly
+Android: klein, snel, privacyvriendelijk
+
+Linux: simple, made for GNOME
+Linux: eenvoudig, gemaakt voor GNOME
+
+Nothing opened when you clicked my mail address? You can still reach me, with a few free, open-source mail apps.
+Ging er niets open toen je op mijn mailadres klikte? Zo bereik je me toch, met een paar gratis, open-source mail-apps.
+
+copied!
+gekopieerd!
+
+select it
+selecteer het
+
+Open-source mail apps
+Open-source mail-apps
+
+Dias Stas - JavaScript is off
+Dias Stas - JavaScript staat uit
+
+&#10035; JAVASCRIPT IS OFF
+&#10035; JAVASCRIPT STAAT UIT
+
+NO JS
+GEEN JS
+
+This site needs JavaScript for everything that moves. Turn it on and reload. The links below still work.
+Deze site heeft JavaScript nodig voor alles wat beweegt. Zet het aan en laad opnieuw. De links hieronder werken nog.
+
+error: javascript is disabled in this browser
+error: javascript is uitgeschakeld in deze browser
+
+reload the site
+laad opnieuw
+
+This page shows when JavaScript is turned off. The links still work.
+Deze pagina verschijnt als JavaScript uit staat. De links werken nog.
+
+## scripts
+["night", "morning", "afternoon", "evening"]
+["nacht", "ochtend", "middag", "avond"]
+
+" in belgium"
+" in belgië"
+
+"same time as you"
+"zelfde uur als bij jou"
+
+`${hours} hour${hours === 1 ? "" : "s"} ${ahead > 0 ? "ahead of" : "behind"} you`
+`${String(hours).replace(".", ",")} uur ${ahead > 0 ? "later" : "vroeger"} dan bij jou`
+
+"hello, world", "studying...", "writing code", "sudo say hi"
+"hallo, wereld", "studeren...", "code schrijven", "sudo zeg hallo"
+
+"Nothing opened?"
+"Ging er niets open?"
+
+"This device may not have a mail app set up."
+"Misschien staat er geen mail-app ingesteld op dit toestel."
+
+"Other ways to mail me"
+"Andere manieren om te mailen"
+
+"Close"
+"Sluiten"
+
+## links
+https://hello.errornoslash.be
+https://hello.errornoslash.be/en
+
+https://join.errornoslash.be
+https://join.errornoslash.be/en
+
+https://blog.errornoslash.be
+https://blog.errornoslash.be/nl
+
+https://docs.errornoslash.be
+https://docs.errornoslash.be/nl
+
+## same: no translation needed
+&#10035; DIAS + STAS
+Dias Stas - 404
+Dias Stas - Contact

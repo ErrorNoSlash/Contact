@@ -59,7 +59,7 @@
 
 ### Moving around
 
-- **Preloader** — a grid of tiles that fill in with a big percentage over it (once per browser)
+- **Preloader** — a grid of tiles that fill in with a big percentage over it (once per browser); while it plays, the fonts come in
 - **Page transition** — small squares cover the page, with the ds logo in the middle; the next page already loads when you point at a link
 - **Link rows** fill from the edge the mouse crosses, and the badge in the button grows
 - **Buttons** — a circle opens where the mouse comes in and inverts the button
@@ -105,7 +105,7 @@ Then visit `http://localhost:8000`.
 Served with GitHub Pages on a subdomain:
 
 1. **Settings → Pages → Source: GitHub Actions**, once
-2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
+2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/languages.py`](assets/languages.py) adds the Dutch pages (`/`, the English ones go to `/en/`), [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
 3. Add a `CNAME` record at the DNS provider: `contact` → `errornoslash.github.io`
 4. Keep the `CNAME` file in this repo — it holds the custom domain
 
@@ -120,6 +120,7 @@ Served with GitHub Pages on a subdomain:
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | the links           | the `.link-row` links in `index.html`, `noscript.html` and `404.html` |
 | the mail address    | the links above, and `mail.html`                                                                   |
+| a text              | the page (English) and the same line in `assets/words.txt`, with its Dutch version on the line below it. The deploy warns about a text that is missing there |
 | the tab title       | the `tabCommands` list at the top of `scripts/home/tabTitle.js`                                         |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide)  |
 | the link preview    | the Open Graph tags in the `<head>` of `index.html`, and `images/og-image.png` (1200×630)            |
@@ -150,7 +151,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 ├── mail.html           # for visitors without a mail app
 ├── CNAME               # custom domain for GitHub Pages
 ├── favicon.ico         # tab icon (16, 32, 48)
-├── assets/             # this README's SVGs (build.py), and pack.py for the deploy
+├── assets/             # this README's SVGs (build.py), words.txt with every text in English and Dutch, languages.py and pack.py for the deploy
 ├── fonts/              # Archivo and Sometype Mono (SIL OFL, licences next to them)
 ├── images/             # profile picture, icons and the link preview image
 ├── styles/

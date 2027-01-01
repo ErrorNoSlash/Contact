@@ -165,7 +165,8 @@ h1 {
 .button,
 .pill,
 .nav-tabs a,
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     position: relative;
     overflow: hidden;
     transition:
@@ -173,7 +174,7 @@ h1 {
         box-shadow 140ms var(--ease-out);
 }
 
-:is(.button, .pill, .nav-tabs a, .theme-toggle, .qr-button, .qr-close)::after {
+:is(.button, .pill, .nav-tabs a, .theme-toggle, .lang-toggle, .qr-button, .qr-close)::after {
     content: "";
     position: absolute;
     inset: -1px;
@@ -360,7 +361,8 @@ h1 {
 }
 
 .nav-tabs a,
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     display: grid;
     place-items: center;
     min-height: 0;
@@ -374,7 +376,8 @@ h1 {
     transform: none !important;
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     width: 2.1rem;
     padding: 0;
 }
@@ -1515,11 +1518,13 @@ main {
     }
 
     .nav-tabs a,
-    .theme-toggle {
+    .theme-toggle,
+    .lang-toggle {
         height: min(2.5rem, 5.6svh);
     }
 
-    .theme-toggle {
+    .theme-toggle,
+    .lang-toggle {
         width: min(2.5rem, 5.6svh);
     }
 
