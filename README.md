@@ -104,9 +104,10 @@ Then visit `http://localhost:8000`.
 
 Served with GitHub Pages on a subdomain:
 
-1. Push to the published branch
-2. Add a `CNAME` record at the DNS provider: `contact` → `errornoslash.github.io`
-3. Keep the `CNAME` file in this repo — it holds the custom domain
+1. **Settings → Pages → Source: GitHub Actions**, once
+2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
+3. Add a `CNAME` record at the DNS provider: `contact` → `errornoslash.github.io`
+4. Keep the `CNAME` file in this repo — it holds the custom domain
 
 </details>
 
@@ -119,7 +120,7 @@ Served with GitHub Pages on a subdomain:
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | the links           | the `.link-row` links in `index.html`, `noscript.html` and `404.html` |
 | the mail address    | the links above, and `mail.html`                                                                   |
-| the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                         |
+| the tab title       | the `tabCommands` list at the top of `scripts/home/tabTitle.js`                                         |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide)  |
 | the link preview    | the Open Graph tags in the `<head>` of `index.html`, and `images/og-image.png` (1200×630)            |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                 |
@@ -149,41 +150,43 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 ├── mail.html           # for visitors without a mail app
 ├── CNAME               # custom domain for GitHub Pages
 ├── favicon.ico         # tab icon (16, 32, 48)
-├── assets/             # this README's SVGs, made by build.py
+├── assets/             # this README's SVGs (build.py), and pack.py for the deploy
 ├── fonts/              # Archivo and Sometype Mono (SIL OFL, licences next to them)
 ├── images/             # profile picture, icons and the link preview image
 ├── styles/
 │   ├── normalize.css
 │   └── style.css       # fonts, colours, layout, transitions
 └── scripts/
-    ├── copies/             # the portrait as text, only for opening from a folder
-    ├── helpers.js         # small tools the other scripts share
-    ├── firstPaint.js      # runs first: https, preloader or transition, saved theme
-    ├── pageTransition.js  # the squares that cover the page between two pages
-    ├── pageCover.js       # the cover over a page and how it moves (shared)
-    ├── loading.js         # how a preloader counts and waits for the page (shared)
-    ├── preloader.js       # the tiles
-    ├── driftTitle.js      # the title made of squares
-    ├── ledTicker.js       # the led board with scrolling text
-    ├── localTime.js       # my local time and how far it is from yours
-    ├── cursor.js          # custom cursor
-    ├── radialReveal.js    # the circle in the buttons
-    ├── directionHover.js  # the link rows and the rolling text links
-    ├── arrowReveal.js     # the badge that grows over the go buttons
-    ├── glProgram.js       # builds a webgl program from two shaders
-    ├── pixelDistortion.js # the liquid portrait
-    ├── signature.js       # the signature in the footer
-    ├── tabTitle.js        # typing and deleting text in the browser tab
-    ├── theme.js           # the light / dark toggle and its question
-    ├── themeReveal.js     # the circle of new colours
-    ├── card.js            # the small cards
-    ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
-    ├── smoothScroll.js     # its settings (shared)
-    ├── qrCode.js          # the button that turns into a qr code of this page (shared with the mc site)
-    ├── copy.js            # copy buttons
-    ├── mailHint.js        # offers mail.html when a mail link opens nothing
-    ├── getYear.js         # footer year
-    └── notFound.js        # shows the missing address on 404.html
+    ├── shared/                 # on more than one page, most of them the same file on my other sites
+    │   ├── helpers.js          # small tools the other scripts share
+    │   ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
+    │   ├── pageTransition.js   # the squares that cover the page between two pages
+    │   ├── pageCover.js        # the cover over a page and how it moves (shared)
+    │   ├── loading.js          # how a preloader counts and waits for the page (shared)
+    │   ├── preloader.js        # the tiles
+    │   ├── driftTitle.js       # the title made of squares
+    │   ├── cursor.js           # custom cursor
+    │   ├── radialReveal.js     # the circle in the buttons
+    │   ├── directionHover.js   # the link rows and the rolling text links
+    │   ├── arrowReveal.js      # the badge that grows over the go buttons
+    │   ├── glProgram.js        # builds a webgl program from two shaders
+    │   ├── pixelDistortion.js  # the liquid portrait
+    │   ├── signature.js        # the signature in the footer
+    │   ├── theme.js            # the light / dark toggle and its question
+    │   ├── themeReveal.js      # the circle of new colours
+    │   ├── card.js             # the small cards
+    │   ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
+    │   ├── smoothScroll.js     # its settings (shared)
+    │   ├── copy.js             # copy buttons
+    │   ├── mailHint.js         # offers mail.html when a mail link opens nothing
+    │   ├── getYear.js          # footer year
+    │   └── notFound.js         # shows the missing address on 404.html
+    ├── home/                   # only the link page
+    │   ├── ledTicker.js        # the led board with scrolling text
+    │   ├── localTime.js        # my local time and how far it is from yours
+    │   ├── tabTitle.js         # typing and deleting text in the browser tab
+    │   └── qrCode.js           # the button that turns into a qr code of this page (shared with the mc site)
+    └── copies/                 # the portrait as text, only for opening from a folder
 ```
 
 </details>
