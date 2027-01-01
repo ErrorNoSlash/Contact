@@ -161,7 +161,8 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── shared/                 # on more than one page, most of them the same file on my other sites
     │   ├── helpers.js          # small tools the other scripts share
     │   ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
-    │   ├── pageTransition.js   # the squares that cover the page between two pages
+    │   ├── pageFlip.js         # the squares that slide over the page
+    │   ├── pageTransition.js   # covers the page, opens the next one and uncovers it
     │   ├── pageCover.js        # the cover over a page and how it moves (shared)
     │   ├── loading.js          # how a preloader counts and waits for the page (shared)
     │   ├── preloader.js        # the tiles
