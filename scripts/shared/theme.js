@@ -48,7 +48,7 @@ function openThemeWarn(button) {
     }
     const box = button.getBoundingClientRect();
     themeWarn.style.top = Math.round(box.bottom + 10) + "px";
-    themeWarn.style.right = Math.max(12, Math.round(window.innerWidth - box.right)) + "px";
+    themeWarn.style.right = Math.round(clamp(window.innerWidth - box.right, 12, window.innerWidth - themeWarn.offsetWidth - 12)) + "px";
     showCard(themeWarn, button);
 }
 

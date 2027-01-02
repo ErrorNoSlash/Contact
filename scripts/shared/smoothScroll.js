@@ -6,6 +6,12 @@ function isPageLocked() {
     return document.body.classList.contains("popup-open") || [document.documentElement, document.body].some(function (element) { return getComputedStyle(element).overflowY === "hidden"; });
 }
 
+function stopGliding() {
+    if (pageScroll.isScrolling !== "smooth") return;
+    pageScroll.stop();
+    pageScroll.start();
+}
+
 // a phone scrolls smoothly on its own, Lenis would make every touch wait for the scripts
 if (!isInsidePreview && !isTouchScreen()) {
     // the browser would glide a second time
@@ -21,10 +27,7 @@ if (!isInsidePreview && !isTouchScreen()) {
         prevent: function (element) { return element.matches("dialog, [role='dialog'], select"); },
         virtualScroll: function () { return !isPageLocked(); }
     });
-    // a press takes over
-    window.addEventListener("pointerdown", function () {
-        if (pageScroll.isScrolling !== "smooth") return;
-        pageScroll.stop();
-        pageScroll.start();
-    }, { passive: true });
+    // a press takes over, and so does the progress bar
+    window.addEventListener("pointerdown", stopGliding, { passive: true });
+    window.addEventListener("input", stopGliding, true);
 }

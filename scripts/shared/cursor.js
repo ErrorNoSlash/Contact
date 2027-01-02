@@ -35,11 +35,11 @@ onMouse(window, "pointermove", function (e) {
 // a dot, a circle over links, or an arrow over an opened project
 function aimCursor(target) {
     if (!target.closest) return;
-    const isLink = target.closest("a, button, [role='slider']") && !target.closest(".social, .status-picker");
+    const isLink = target.closest("a, button, input[type='range']") && !target.closest(".social, .status-picker");
     const isOpened = Boolean(target.closest(".magnet-bar.is-open"));
     wantedSize = isOpened ? cursorArrowSize : isLink ? cursorLinkSize : cursorDotSize;
     document.body.classList.toggle("cursor-on-project", isOpened);
-    document.body.classList.toggle("cursor-on-field", Boolean(target.closest("input, textarea")));
+    document.body.classList.toggle("cursor-on-field", Boolean(target.closest("input:not([type='range']), textarea")));
     cursorLoop.wake();
 }
 

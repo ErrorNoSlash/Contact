@@ -64,8 +64,8 @@ function showSteps(box, texts, time) {
 
 // plays the loading in two parts, timeOf says when something is loaded
 async function playLoading(play) {
-    // what would come in later comes now, and the count waits for it
-    document.querySelectorAll("img[loading=lazy]").forEach(function (picture) { picture.loading = "eager"; });
+    // what would come in later comes now, and the count waits for it; not what this screen never shows
+    document.querySelectorAll("img[loading=lazy]").forEach(function (picture) { if (picture.getClientRects().length) picture.loading = "eager"; });
     loadFonts();
     const pause = momentOf(loadPause);
     for (const [from, to] of [[0, pause], [pause, 1]]) {

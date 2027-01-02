@@ -3,10 +3,10 @@ const cards = [];
 
 // builds a card
 function makeCard(name, role, head, body, answers) {
-    const card = document.createElement("div");
+    const card = document.createElement(role === "dialog" ? "dialog" : "div");
     card.className = "prompt-card prompt-card-" + name;
     card.id = name + "-card";
-    card.setAttribute("role", role);
+    if (!card.show) card.setAttribute("role", role);
     card.setAttribute("aria-label", head);
     card.setAttribute("aria-describedby", card.id + "-body");
     card.innerHTML = `<strong></strong><span id="${card.id}-body"></span><div class="prompt-card-answers"></div>`;
@@ -34,6 +34,7 @@ function showCard(card, button) {
     card.style.transition = card.growing ? "none" : "";
     requestAnimationFrame(function () {
         card.classList.add("is-shown");
+        if (card.show) card.show();
         if (card.growing) card.growing.open([...card.children], { opacity: 0, transform: "translateY(0.75rem)" }, 45);
         if (button) card.querySelector(".is-filled").focus({ preventScroll: true });
     });
@@ -43,6 +44,7 @@ function showCard(card, button) {
 function hideCard(card, giveFocusBack, atOnce) {
     if (!card || !card.classList.contains("is-shown")) return false;
     card.classList.remove("is-shown");
+    if (card.close) card.close();
     if (card.growing) card.growing[atOnce ? "end" : "close"]();
     // the bar sticks to the top, a plain focus would scroll the page to where it started
     if (giveFocusBack && card.button) card.button.focus({ preventScroll: true });
@@ -51,4 +53,11 @@ function hideCard(card, giveFocusBack, atOnce) {
 
 document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") cards.forEach(function (card) { hideCard(card, true); });
+    // tab goes round in a question, until you answer it
+    const card = cards.find(function (one) { return one.button && one.contains(document.activeElement); });
+    if (e.key !== "Tab" || !card) return;
+    const answers = [...card.querySelectorAll("a, button")];
+    if (document.activeElement !== answers.at(e.shiftKey ? 0 : -1)) return;
+    e.preventDefault();
+    answers.at(e.shiftKey ? -1 : 0).focus();
 });

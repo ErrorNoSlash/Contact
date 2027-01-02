@@ -1,6 +1,7 @@
 /*what the preloader and the page transition share: the cover over the page and how it moves*/
 const htmlElement = document.documentElement;
 let tellPageShown = null;
+let isLeaving = false; // true once the next page is on its way
 const pageShown = new Promise(function (resolve) { tellPageShown = resolve; });
 
 // tells the other scripts that the page can be seen

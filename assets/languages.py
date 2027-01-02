@@ -17,6 +17,7 @@ TEXT = re.compile(rf'(?<=>)[^<>]+(?=<)|(?<=\s){SPOKEN}="[^"]*"')
 SKIP = re.compile(r"<!--.*?-->|<(script|style)\b.*?</\1>", re.S)
 FILES = re.compile(r'(?<=\s)(src|href|srcset|data-picture|data-tall|data-card)="([^"]*)"')
 TOGGLE = re.compile(r'<a class="([^"]*\blang-toggle)"[^>]*>[^<]*</a>')
+PICTURE = re.compile(r"(images/[\w-]+?)((?:-\d+)?\.webp)")
 HERE = re.compile(r'(<link rel="canonical" href="|<meta property="og:url" content=")(https://[^/"]+/)')
 
 
@@ -93,6 +94,8 @@ def main(root):
             page = re.sub(r'<html lang="[a-z]+"', f'<html lang="{language}"', page, count=1)
             if language == other:
                 page = translate_page(page, parts["pages"], missing, used)
+                # a picture with words in it can have its own file, such as project-blog-en-960.webp
+                page = PICTURE.sub(lambda found: f"{found[1]}-{language}{found[2]}" if (root / f"{found[1]}-{language}{found[2]}").is_file() else found[0], page)
             for start, end in parts["links"].items():
                 if end.endswith(language):
                     page = re.sub(rf'href="{re.escape(start)}(?=[/"])', f'href="{end}', page)

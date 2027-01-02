@@ -5,6 +5,9 @@ Changed a text in a page? Change it here too. The deploy warns about a text that
 en nl
 
 ## pages
+skip to the content
+naar de inhoud
+
 turn your phone upright
 draai je telefoon rechtop
 

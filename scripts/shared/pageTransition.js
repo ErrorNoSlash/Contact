@@ -2,8 +2,6 @@
 const storageKey = "pageTransition";
 const maximumWaitTime = 200;
 
-let isLeaving = false;
-
 // the address of the next page, it knows that it opens from under the squares
 function curtainUrl(url) {
     const nextUrl = new URL(url);

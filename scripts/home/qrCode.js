@@ -175,7 +175,7 @@ function makeQr(text) {
 }
 
 // the full screen the code is shown on
-const qrScreen = document.createElement("div");
+const qrScreen = document.createElement("dialog");
 const qrCanvas = document.createElement("canvas");
 const qrContext = qrCanvas.getContext("2d");
 const qrText = document.createElement("p");
@@ -184,8 +184,6 @@ const qrWords = document.createElement("div");
 let qrButton = null, qrPieces = [], qrSize = 0, qrAmount = 0, qrGoal = 0, qrTimer = null, qrLook = null, qrBack = null;
 
 qrScreen.className = "qr-screen";
-qrScreen.hidden = true;
-qrScreen.setAttribute("role", "dialog");
 qrScreen.setAttribute("aria-modal", "true");
 qrCanvas.setAttribute("role", "img");
 qrClose.type = "button";
@@ -212,8 +210,8 @@ function measureQr() {
         qrCanvas.width = wide;
         qrCanvas.height = tall;
     }
-    // whole pixels, so the squares stay sharp
-    const cell = Math.max(2, Math.floor(Math.min(width * 0.68, height * 0.46, 400) * ratio / qrSize));
+    // whole pixels, so the squares stay sharp, with room for the words and the button under it
+    const cell = Math.max(2, Math.floor(Math.min(width * 0.68, height * 0.46, height - 250, 400) * ratio / qrSize));
     const left = Math.round((wide - cell * qrSize) / 2), top = Math.round(tall * 0.44 - cell * qrSize / 2);
     const from = qrButton.getBoundingClientRect(), startX = (from.left + from.width / 2) * ratio, startY = (from.top + from.height / 2) * ratio;
     // the light square under the code has the empty edge that a phone needs
@@ -278,7 +276,7 @@ const qrLoop = makeLoop(function (now, frames) {
 function endQr() {
     qrScreen.classList.remove("is-open");
     qrTimer = setTimeout(function () {
-        qrScreen.hidden = true;
+        qrScreen.close();
         tellQr(false);
         qrButton.animate([{ scale: 1 }, { scale: 0.82, offset: 0.3 }, { scale: 1.08, offset: 0.65 }, { scale: 1 }], { duration: 420, easing: "ease-out" });
     }, 330);
@@ -300,7 +298,7 @@ function openQr(button) {
     qrScreen.setAttribute("aria-label", button.dataset.qrText);
     qrScreen.style.setProperty("--qr-at", `${x}px ${y}px`);
     qrScreen.style.setProperty("--qr-reach", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4 + "px");
-    qrScreen.hidden = false;
+    if (!qrScreen.open) qrScreen.show();
     document.querySelector(".sheet").inert = true;
     qrScreen.getBoundingClientRect();
     qrScreen.classList.add("is-open");
@@ -331,7 +329,7 @@ document.querySelectorAll("[data-qr]").forEach(function (button) {
 qrScreen.addEventListener("click", closeQr);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeQr(); });
 window.addEventListener("resize", function () {
-    if (qrScreen.hidden) return;
+    if (!qrScreen.open) return;
     measureQr();
     qrLoop.wake();
 });
