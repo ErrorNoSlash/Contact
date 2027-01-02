@@ -221,6 +221,13 @@ h1 {
     }
 }
 
+/* a finger never fills them, and every inverted layer costs a phone time */
+@media (any-hover: none) {
+    :is(.button, .pill, .nav-tabs a, .theme-toggle, .lang-toggle, .qr-button, .qr-close, .link-row)::after {
+        display: none;
+    }
+}
+
 /* links that are only text roll */
 .roll {
     display: inline-block;
@@ -741,10 +748,7 @@ h1 {
         margin-left: 1rem;
         padding: 0.6rem 0 0;
         font-weight: 700;
-    }
-
-    /* a thin line grows under a footer link while you point at it */
-    & a {
+        /* a thin line grows under it while you point at it */
         background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
         transition: background-size 260ms var(--ease-out);
 
@@ -816,7 +820,8 @@ h1 {
         transform 180ms var(--ease-out),
         visibility 180ms;
 
-    &.is-shown {
+    &.is-shown,
+    &.is-growing {
         opacity: 1;
         visibility: visible;
         transform: none;
@@ -827,6 +832,19 @@ h1 {
         font-size: 1.25rem;
         line-height: 1.2;
     }
+}
+
+/* the frame that grows out of the button into the card (growing.js) */
+.menu-frame {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    padding: 0;
+    border: var(--thick);
+    background: color-mix(in srgb, var(--background) var(--filled, 0%), transparent);
+    box-shadow: 6px 6px 0 var(--line-color);
+    overflow: hidden;
+    pointer-events: none;
 }
 
 /* the mail card stands in the corner, the light mode card is placed by theme.js */
@@ -842,12 +860,17 @@ h1 {
 }
 
 /* PAGE TRANSITION: covers the page until the script takes over */
-.page-transition {
+.page-transition,
+.page-flip {
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
     z-index: 1110;
-    width: 100%;
-    height: 100%;
+    /* as high as without the address bar of a phone, or the bottom comes loose when that moves */
+    height: 100vh;
+    height: 100lvh;
+}
+
+.page-transition {
     visibility: hidden;
 }
 
@@ -859,7 +882,7 @@ h1 {
 }
 
 .is-arriving .page-transition {
-    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+    background: var(--logo, none) 0 0 / 100% 100svh no-repeat var(--cover);
 }
 
 .is-loading .page-transition {
@@ -868,13 +891,11 @@ h1 {
 
 /* the squares, one sheet that slides (pageFlip.js) */
 .page-flip {
-    position: fixed;
-    inset: 0;
-    z-index: 1110;
     overflow: hidden;
 
-    & > *,
-    & .flip-solid > div {
+    & .flip-solid,
+    & .flip-sheet,
+    & .flip-place {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -883,6 +904,11 @@ h1 {
 
     & .flip-solid {
         overflow: hidden;
+    }
+
+    /* the logo in the middle of what is always in sight */
+    & .flip-place {
+        height: 100svh;
     }
 
     & canvas {
@@ -1003,23 +1029,9 @@ h1 {
     pointer-events: none;
     will-change: transform;
     transition: opacity 180ms ease;
-
-    /* the arrow in the circle, over a project that is open */
-    &::after {
-        content: "";
-        width: 1.375rem;
-        height: 1.375rem;
-        background: #040507;
-        clip-path: polygon(19% 12%, 88% 12%, 88% 81%, 69% 81%, 69% 44%, 26% 88%, 12% 74%, 56% 31%, 19% 31%);
-        opacity: 0;
-        transform: translate(-40%, 40%);
-        transition:
-        opacity 160ms ease,
-            transform 260ms var(--ease-out);
-    }
 }
 
-/* the same arrow in the corner for fingers and the keyboard */
+/* only with a real mouse */
 @media (hover: hover) and (pointer: fine) {
     .cursor-visible .cursor {
         display: grid;

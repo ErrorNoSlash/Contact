@@ -177,6 +177,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     │   ├── theme.js            # the light / dark toggle and its question
     │   ├── themeReveal.js      # the circle of new colours
     │   ├── card.js             # the small cards
+    │   ├── growing.js          # a box that grows out of its button
     │   ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
     │   ├── smoothScroll.js     # its settings (shared)
     │   ├── copy.js             # copy buttons
